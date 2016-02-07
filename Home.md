@@ -7,5 +7,6 @@ R is a great tool for data manipulation, analysis and visualization. R is used b
 
 For those of us that grew up programming popular languages like C, Basic, Assembler, Java, C#, Python, php or even Javascript, not to say SQL; R syntax looks like at first sight unique among the others, heterogeneous, **obscure**, lacking kind of standard-way-of-doing-stuff. In my opinion the **rewards** for the dedication conducting the needed learning greatly **exceed** the effort required. Yes, it's true: "no pain no gain".
 
+One of the few requisites for the final project is the use of *Tableau* software to issue an interactive dashboard on which displaying the results of the project study that, as the Master's name says, it's about Data Science with either small or big data. My chosen option is not based mainly on the data size but on the data statistical significance and upon medium-sized datasets manipulation in second place. For this reason we are speaking about G's.
 
- 
+Twitter API data comes in JSON format which is supported by R (and the data format of MongoDB, a database suited for big data projects and non-relational). Additional R libraries will be used...
