@@ -1,0 +1,5 @@
+This tutorial simulates a research conducted to find out investment opportunities through the global on-line social networking site Twitter. The investor may be any kind of institution, including both profit and non-profit organizations looking for areas where products or services are demanded, and the related Twitter activity of the target audience is significant enough to consider taking an investment action within those areas.
+
+In order to find requests made by people for actions of interest, generic terms are used to discover what are people asking for across Twitter activity. The research may be open to further refinement such like sentiment analysis, network structures, trending topic monitoring; or even finding centers of influence, those users or accounts that may be eligible as spokespeople to our cause.
+
+The worklflow includes data extraction, cleansing, areas of interest research, statistical analysis and results visualization.
