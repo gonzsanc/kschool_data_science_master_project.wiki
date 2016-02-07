@@ -1,0 +1,11 @@
+Some programming and statistical knowledge are needed in order to completely understand these pages together with a personal computer capable of running the programs listed below with at least 4Gb of RAM, preferabily with 8Gbs.
+
+**List of programs**
+______________________________________________
+- **R** - Downloads and Tutorials: [https://cran.r-project.org/](https://cran.r-project.org/) 
+- **R Studio** - (recommended) Enhanced R IDE: [https://www.rstudio.com/](https://www.rstudio.com/)
+- **Tableau Public** - Graphical Visualization: <https://public.tableau.com/s/>
+
+**Other prerequisites:**
+- **Twitter Developer Account** - Needed to get the API keys (credentials) and access Twitter automatically with R: <https://dev.twitter.com/>
+- **Example** of how to **setup** Twitter for Developers: <https://dev.twitter.com/oauth/overview/application-owner-access-tokens> 
