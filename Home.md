@@ -1,4 +1,4 @@
-Welcome to the **Data Science Master Final Project** page!
+**Welcome** to the **Data Science Master Final Project** page!
 
 ## Preface.
 This work explores some **Twitter** platform features through its API that allows accessing Twitter programatically to any application able to connect to the Twitter webservices. The main tool choosen for this task is **R**.
