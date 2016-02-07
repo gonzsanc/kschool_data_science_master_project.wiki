@@ -6,6 +6,8 @@ ______________________________________________
 - **R Studio** - (recommended) Enhanced R IDE: [https://www.rstudio.com/](https://www.rstudio.com/)
 - **Tableau Public** - Graphical Visualization: <https://public.tableau.com/s/>
 
+
 **Other prerequisites:**
+______________________________________________
 - **Twitter Developer Account** - Needed to get the API keys (credentials) and access Twitter automatically with R: <https://dev.twitter.com/>
 - **Example** of how to **setup** Twitter for Developers: <https://dev.twitter.com/oauth/overview/application-owner-access-tokens> 
