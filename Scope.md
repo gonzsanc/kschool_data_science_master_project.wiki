@@ -2,4 +2,4 @@ This tutorial simulates a research conducted to find out investment opportunitie
 
 In order to find requests made by people for actions of interest, generic terms are used to discover what are users asking for across Twitter activity. The research may be open to further refinement such like sentiment analysis, network structures, trending topic monitoring; or even finding centers of influence, those users or accounts that may be eligible as spokerpeople to our cause.
 
-The worklflow includes data extraction and cleansing, research of areas of interest, statistical analysis and study results visualization.
+The worklflow includes data extraction and cleansing, research of areas of interest, statistical analysis and visualization of the study results.
