@@ -5,7 +5,7 @@ ______________________________________________
 - **R** - Downloads and Tutorials: [https://cran.r-project.org/](https://cran.r-project.org/) 
 - **R Studio** - (recommended) Enhanced R IDE: [https://www.rstudio.com/](https://www.rstudio.com/)
 - **Tableau Public** - Graphical Visualization: <https://public.tableau.com/s/>
-- **Bzip2** - Compression tool: _Linux:_ <http://www.bzip.org/> | _Windows:_ <http://gnuwin32.sourceforge.net/packages/bzip2.htm>
+- **7-Zip** - Compression tool: <http://www.7-zip.org/>
 
 **Other prerequisites:**
 ______________________________________________
