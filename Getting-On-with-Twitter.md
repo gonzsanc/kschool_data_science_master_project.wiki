@@ -50,7 +50,7 @@ save(my_oauth, file = "my_oauth_twitter.Rdata")
 #Now the key that will be used by StreamR to connect to Twitter is ready. This script has the only purpose of generating it and won't be 
 #used anymore except if another PIN is required for a new application.
 ```
-The Twitter credentials were hid on a xml file for security reasons. The file _twitter_credentials.xml_ has the following structure:
+The Twitter credentials have been hidden on a xml file for security reasons. The file _twitter_credentials.xml_ has the following structure:
 ```{xml}
 <credentials>
 <!-- Write your credentials here*-->
