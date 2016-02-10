@@ -33,7 +33,7 @@ filterStream(file.name = "imported_tweets.json", # Save tweets in a json file
 #        the extraction once the critical size is reached and create a new file if more 
 #        data is required.
 ```
-Secondly we're going to **convert** the extractd JSON files, that in this case had a size of 4Gbs for the ones I extracted to work on this project, into R object files which size and loading times are much more faster.
+Secondly we're going to **convert** the extracted JSON files, that in this case had a size of 4Gbs for the ones I extracted to work on this project, into R object files which size and loading times are much more faster.
 
 ```{r}
 #This script extracts data from streamR's JSON files and saves them as data.table files.
