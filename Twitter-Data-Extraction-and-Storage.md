@@ -12,7 +12,7 @@ load("my_oauth_twitter.Rdata")
 #Capture tweets based upon multiple keywords.
 #Save input as JSON file.
 #Wait 4 hours before closing connection.
-filterStream(file.name = "DELETEME.json", # Save tweets in a json file
+filterStream(file.name = "imported_tweets.json", # Save tweets in a json file
              track = c("recommend","advice","recommended","adviced","needed",
                        "search","I search","we search","we're searching","we need"
                        ,"where can I","were can","where is there","do you know","does anybody know"
@@ -84,6 +84,6 @@ for (f in files){
 }
 
 ```
-The generated output files by both scripts have been uploaded and are available on Microsoft OneDrive if the reader for your convenience:
+The generated output files by both scripts have been uploaded and are available on Microsoft OneDrive. Click on the link below to get them. On the [code section](https://github.com/gonzsanc/kschool_data_science_master_project/tree/master/data/twitter) of this Github project there is additional information.
 
 <https://onedrive.live.com/?authkey=!AChjCRt0imXujR8&id=E6AE5490ACB22C0A!15608&cid=E6AE5490ACB22C0A>
