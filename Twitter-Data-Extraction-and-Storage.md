@@ -86,4 +86,4 @@ for (f in files){
 ```
 The generated output files by both scripts have been uploaded and are available on Microsoft OneDrive if the reader for your convenience:
 
-<Both output files (json and rda) can be retrieved from Microsoft Onedrive here: <https://onedrive.live.com/?authkey=!AChjCRt0imXujR8&id=E6AE5490ACB22C0A!15608&cid=E6AE5490ACB22C0A>. On this post the extraction and conversion process are explained.>
+<https://onedrive.live.com/?authkey=!AChjCRt0imXujR8&id=E6AE5490ACB22C0A!15608&cid=E6AE5490ACB22C0A>
