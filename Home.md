@@ -11,5 +11,3 @@ One of the few requisites for the final project is the use of *Tableau* software
 The Twitter API data comes in JSON format which is supported by R (and it is the basis data format of MongoDB, a non-relational database suited for big data projects). While for this project the data is transformed into raw text-delimited format, the reader may consider output it straight onto a database like MongoDB. Such approach would require UTF-8 previous validation via an intermediate process which the developer should implement.
 
 Additional R libraries will be used such as *streamR, JSONIO, ggplot2* or *data.table*. The specific data analysis libraries will be introduced later within the project.
-
-A final word about the decision of writing in English the work. Not being my mother tonge and being aware of my personal limitations on it, I am completely sure that this work and these pages will be immediately available for a much more larger audience than if writen in Spansih, one of my native languages; or any of the other ones I could write this text in.
