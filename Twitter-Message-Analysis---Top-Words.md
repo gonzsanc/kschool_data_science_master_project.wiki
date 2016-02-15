@@ -2,7 +2,7 @@ In the preceding section the data from Twitter has been extracted and saved in R
 
 The length of the data set is large enough to require considerable machine resources. The code presented releases memory when possible, applies processes in chunks and replaces the tasks usually done with the _tm_ library by custom code and functions on _data.table_ objects to handle this difficult data set. The main data object are saved in rda format for further availability as well.
 
-The code below implements the preliminary Twitter data analysis to establish which might be the niches for investment. Basic text mining strategies are applied and solutions are provided for massive text edition.
+The code below implements the preliminary Twitter *data analysis* to establish which might be the *niches* for investment. Basic text mining strategies are applied and solutions are provided for massive text edition.
 
 ```{r}
 ## LOAD LIBRARIES ##
@@ -131,4 +131,4 @@ The resulting top words are the next ones:
 #[25] "people"              "retweet"             "search"              "share"               "support"             "time"               
 #[31] "today"               "tweet"               "votemainefpp"        "wanted"              "will"                "win"
 ```
-It can be said in the light of the previous results that the "job" topic ("job", "jobs"), and if the limit is reduced also "hiring", is one of the top ones on twitter. For that reason the proposed investment will be related to it, and the study made will focus on extracting job offers from the twitter message flow.
+It can be said in the light of the previous results that the "job" topic ("job", "jobs"), and if the limit is reduced also "hiring", is one of the top ones on twitter. For that reason the proposed investment will be related to it, and the study made will focus on **extracting job offers** from the twitter message flow.
