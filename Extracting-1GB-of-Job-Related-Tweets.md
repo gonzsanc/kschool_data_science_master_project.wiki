@@ -98,4 +98,4 @@ for (f in files){
   rm(tmp)
 }
 ```
-And now all the data is finally ready for study.
+And now all the data is finally ready for analysis.
