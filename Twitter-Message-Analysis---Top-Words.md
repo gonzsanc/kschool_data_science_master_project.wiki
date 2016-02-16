@@ -1,6 +1,6 @@
 In the preceding section the data from Twitter has been extracted and saved in R format to save space and reduce the time needed to recover it in future uses. In this section the data is going to be processed sufficiently in order to determine which are the key words people is interested on.
 
-The length of the data set is large enough to require considerable machine resources. The code presented releases memory when possible, applies processes in chunks and replaces the tasks usually done with the _tm_ library by custom code and functions on _data.table_ objects to handle this difficult data set. The main data object are saved in rda format for further availability as well.
+The length of the data set is large enough to require considerable machine resources. The code presented releases memory when possible, applies processes in chunks and replaces the tasks usually done with the _tm_ library by custom code and functions on _data.table_ objects to handle this difficult data set. The main data objects are saved in _rda_ format for later availability as well.
 
 The code below implements the preliminary Twitter **data analysis** to establish which might be the **niches** for investment. Basic text mining strategies are applied and solutions are provided for massive text edition.
 
