@@ -97,5 +97,26 @@ for (f in files){
   #Release back memory resources.
   rm(tmp)
 }
+
+#After loading the data it is a good idea saving it in a single file for later use.
+#save(tweets.dt,file="alljobtweets.rda", compress = T)
+#load("./TwitterData/004_rda/alljobtweets.rda")
+tweets.dt<-data.table(tweets.dt)
+
+#Sometimes Twitter delivers incomplete data, not very often, which counts are negative.
+#The reason is that partical data is taking too long to be fetched.
+# find explanation here -> https://dev.twitter.com/streaming/overview/processing#Missing_counts
+head(sort(unique(tweets.dt[tweets.dt$friends_count<0,]$friends_count,decreasing = F)))
+#[1] -704  -15   -6   -3
+
+#The number of missing items is low.
+nrow(tweets.dt[tweets.dt$friends_count<0,])
+#[1] 23
+
+#Removing incomplete tweets:
+tweets.dt <- tweets.dt[tweets.dt$friends_count>=0,]
+
+#backup:
+save(tweets.dt,file="alljobtweets.rda", compress = T)
 ```
 And now all the data is finally ready for analysis.
