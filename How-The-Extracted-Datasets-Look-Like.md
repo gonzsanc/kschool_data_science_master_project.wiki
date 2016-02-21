@@ -26,4 +26,11 @@ These instead seem more similar:
 - _Friends count_: number of friends the user has.
 - _Geo Enabled_: Wether the geolocation is enabled for the account.
 
-And finally, _Favourites count_ it is a bit unclear if it is different.
+And finally, _Favourites count_ it is a bit unclear if it is different. The **Mann-Whitney-Wilcoxon Test** is adequate to determine if two different samples come from different populations that may not be normally distributed necessarily. The results when comparing __Favourites count__ between the original and jobs data sets are:
+```
+Wilcoxon rank sum test with continuity correction
+data:  as.numeric(tweets.dt$favourites_count) by tweets.dt$dataset
+W = 2.03e+11, p-value < 2.2e-16
+alternative hypothesis: true location shift is not equal to 0
+```
+According to the reults, the null hypothesis can be rejected and the populations assumed to be different between the two data sets at a 95 percent confidence interval. Therefore, we assume thet jobs and original data sets are different on this feature,
