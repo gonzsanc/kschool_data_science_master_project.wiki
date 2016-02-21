@@ -33,4 +33,4 @@ data:  as.numeric(tweets.dt$favourites_count) by tweets.dt$dataset
 W = 2.03e+11, p-value < 2.2e-16
 alternative hypothesis: true location shift is not equal to 0
 ```
-According to the reults, the null hypothesis can be rejected and the populations assumed to be different between the two data sets at a 95 percent confidence interval. Therefore, we assume thet jobs and original data sets are different on this feature,
+According to the reults (__p-value__ is lower than 0.05), the null hypothesis can be rejected and the populations assumed to be different between the two data sets at a 95 percent confidence interval. Therefore, we assume thet jobs and original data sets are different on this feature,
