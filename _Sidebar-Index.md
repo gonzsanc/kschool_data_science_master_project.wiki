@@ -11,3 +11,6 @@
   2. [Twitter Data Extraction and Storage](https://github.com/gonzsanc/kschool_data_science_master_project/wiki/Twitter-Data-Extraction-and-Storage)
   3. [Twitter Message Analysis - Top Words](https://github.com/gonzsanc/kschool_data_science_master_project/wiki/Twitter-Message-Analysis---Top-Words)
   4. [Extracting 1Gb of Job-Related Tweets](https://github.com/gonzsanc/kschool_data_science_master_project/wiki/Extracting-1GB-of-Job-Related-Tweets)
+
+3. **Twitter Data Analysis**
+  1. [How the Extracted Data Looks Like](https://github.com/gonzsanc/kschool_data_science_master_project/wiki/How-The-Extracted-Datasets-Look-Like)
