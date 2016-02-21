@@ -6,7 +6,7 @@ The distribution of the Twitter features are far of being normally distributed, 
 |---------------------|:----------:|:----------:|:----------:|
 |**number_observations**| 376,242.00|    1,190,689.00|           0.32|
 
-|                    |Jobs Dataset|Original Dataset|Jobs Vs Original|
+|                    |Jobs Average|Original Average|Jobs Vs Original|
 |---------------------|:----------:|:----------:|:----------:|
 |**statuses_count**|       54,223.86|      44,248.72|           1.23|
 |**retweet_count**|          232.80|        696.51|           0.33|
