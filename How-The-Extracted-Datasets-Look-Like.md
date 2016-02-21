@@ -43,3 +43,16 @@ The above graphs display values transformed to base 10 logarithms. I prefer thos
 Returning to the preceding study, a visual check reveals that within the _Retweets_ and _Statuses_count_ features different populations exist and confirms that they are not normally distributed.
 
 ![Density Graph - Twitter Retweets and Statuses Count](https://github.com/gonzsanc/kschool_data_science_master_project/blob/master/03_Twitter_Message_Mining/img/density_messages_retweets.png?raw=true)
+
+The Shapiro-Wilk normality test, with a P-value under 0.05 confirms that the data does not come from a normal distribution:
+```
+***Statuses***
+data:  log10(sample(tweets.dt$statuses_count, 5000) + 1)
+W = 0.97256, p-value < 2.2e-16
+
+**Retweets***
+data:  log10(sample(tweets.dt$retweet_count, 5000) + 1)
+W = 0.66138, p-value < 2.2e-16
+```
+
+This is only the surface of the data extracted, something that is obvious, meets the eye; nice to know, convenient as it is a world map to know how the continents are distributed and what are their shapes. This study pursues more ambitious levels of knowledge, layers that are not so obvious nor comprhensible; sometimes hidden from interpretation, methods that won't even render accounts of their conclusions.
