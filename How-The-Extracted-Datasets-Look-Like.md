@@ -26,11 +26,16 @@ These instead seem more similar:
 - _Friends count_: number of friends the user has.
 - _Geo Enabled_: Wether the geolocation is enabled for the account.
 
-And finally, _Favourites count_ it is a bit unclear if it is different. The **Mann-Whitney-Wilcoxon Test** is adequate to determine if two different samples come from different populations that may not be normally distributed necessarily. The results when comparing __Favourites count__ between the original and jobs data sets are:
+And finally, _Favourites count_ it is a bit unclear if it is different. The **Mann-Whitney-Wilcoxon Test** is adequate to determine if two different samples come from different populations that may not be normally distributed necessarily. The results when comparing _Favourites count_ between the original and jobs data sets are:
 ```
 Wilcoxon rank sum test with continuity correction
 data:  as.numeric(tweets.dt$favourites_count) by tweets.dt$dataset
 W = 2.03e+11, p-value < 2.2e-16
 alternative hypothesis: true location shift is not equal to 0
 ```
-According to the reults (_p-value_ is lower than 0.05), the null hypothesis can be rejected and the populations assumed to be different between the two data sets at a 95 percent confidence interval. Therefore, we assume thet jobs and original data sets are different on this feature,
+According to the reults (_p-value_ is lower than 0.05), the null hypothesis can be rejected and the populations assumed to be different between the two data sets at a 95 percent confidence interval. Therefore, we assume thet jobs and original data sets are different on this feature.
+
+A visual check reveals that within this _Favourites count_ feature different populations exist and confirms that they are not normally distributed.
+
+![Density Graph - Twitter Favourites Count - Jobs Dataset](https://raw.githubusercontent.com/gonzsanc/kschool_data_science_master_project/master/03_Twitter_Message_Mining/img/density_favourites_count_jobs.png)
+
