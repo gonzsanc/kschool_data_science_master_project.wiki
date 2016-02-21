@@ -40,6 +40,6 @@ Again, why using Wilcoxon rank? Public stats are usually based on averages, such
 
 The above graphs display values transformed to base 10 logarithms. I prefer those because it is easier calculating mentally their exponent than natural logarithms. 
 
-Returning to the preceding study, a visual check reveals that within the _Favourites count_ feature different populations exist and confirms that they are not normally distributed.
+Returning to the preceding study, a visual check reveals that within the _Retweets_ and _Statuses_count_ features different populations exist and confirms that they are not normally distributed.
 
-![Density Graph - Twitter Favourites Count - Jobs Dataset](https://raw.githubusercontent.com/gonzsanc/kschool_data_science_master_project/master/03_Twitter_Message_Mining/img/density_favourites_count_jobs.png)
+![Density Graph - Twitter Retweets and Statuses Count](https://github.com/gonzsanc/kschool_data_science_master_project/blob/master/03_Twitter_Message_Mining/img/density_messages_retweets.png?raw=true)
