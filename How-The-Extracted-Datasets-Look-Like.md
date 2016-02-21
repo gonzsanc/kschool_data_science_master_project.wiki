@@ -33,9 +33,11 @@ data:  as.numeric(tweets.dt$favourites_count) by tweets.dt$dataset
 W = 2.03e+11, p-value < 2.2e-16
 alternative hypothesis: true location shift is not equal to 0
 ```
-According to the reults (_p-value_ is lower than 0.05), the null hypothesis can be rejected and the populations assumed to be different between the two data sets at a 95 percent confidence interval. Therefore, we assume thet jobs and original data sets are different on this feature.
+According to the reults (_p-value_ is lower than 0.05), the null hypothesis can be rejected and the populations assumed to be different between the two data sets at a 95 percent confidence interval. Therefore, we assume thet jobs and original data sets are different on this feature. 
 
-A visual check reveals that within this _Favourites count_ feature different populations exist and confirms that they are not normally distributed.
+Again, why using Wilcoxon rank? Public stats usually are based on averages, such as average income, average salary, average cost of living, average housing prices, and so on. But mean values are representative essentialy for normal distributions. Salaries, for instance are not normal, meaning that averages are neither representative to describe them nor appropriate. Besides, proportions should be calculated as a compound attribute when used for comparison purposes, something that it is often ignored when publishing rate comparisons among different populations.
+
+Returning to the preceding study, a visual check reveals that within this _Favourites count_ feature different populations exist and confirms that they are not normally distributed.
 
 ![Density Graph - Twitter Favourites Count - Jobs Dataset](https://raw.githubusercontent.com/gonzsanc/kschool_data_science_master_project/master/03_Twitter_Message_Mining/img/density_favourites_count_jobs.png)
 
