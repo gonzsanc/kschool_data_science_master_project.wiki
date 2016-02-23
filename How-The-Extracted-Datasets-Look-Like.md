@@ -156,3 +156,9 @@ Geo-location is a very interesting feature because it allows to locate on a map 
 |Stichting DierenLot |McClellan|
 
 At this point, some important Twitter features have been described. Hundred of millions active accounts convert this platform in a varied environment with neither average users, nor rules. It is an impressive challenge to any individual willing to locate, filter and classify information from this relatively infinite data source. On average, 500 million tweets are written per day. It would take over 100 years for a single person to read such amount reading 10 tweets each minute non-stop.
+
+**Geo-Location**
+***
+Only a minority of the Twitter accounts have geo-location enabled and only a few of them are actually sharing their location. From the first data set, just a few thousands can be directly geo-located by their latitude and longitued attributes. The map below shows the sources of the tweets, one plot has been drawn for each location on the data set, densities are not considered:
+
+![Plotted Tweets Source Original Data Set](https://raw.githubusercontent.com/gonzsanc/kschool_data_science_master_project/master/03_Twitter_Message_Mining/img/world_map.png)
