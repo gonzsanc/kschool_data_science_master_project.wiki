@@ -161,4 +161,6 @@ At this point, some important Twitter features have been described. Hundred of m
 ***
 Only a minority of the Twitter accounts have geo-location enabled and only a few of them are actually sharing their location. From the first data set, just a few thousands can be directly geo-located by their latitude and longitued attributes. The map below shows the sources of the tweets, one plot has been drawn for each location on the data set, densities are not considered:
 
+Right-click on the image and download or view it to see it full-size.
+
 ![Plotted Tweets Source Original Data Set](https://raw.githubusercontent.com/gonzsanc/kschool_data_science_master_project/master/03_Twitter_Message_Mining/img/world_map.png)
