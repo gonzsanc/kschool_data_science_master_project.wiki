@@ -1,4 +1,4 @@
-Some programming and statistical knowledge are needed in order to completely understand these pages together with a personal computer capable of running the programs listed below with at least 4Gb of RAM, preferabily with 8Gbs.
+Some programming and statistical knowledge are needed in order to completely understand these pages together with a personal computer capable of running the programs listed below with at least 8Gb of RAM. For lower capacities, some processes may require to be split into smaller ones due to memory constraints.
 
 **List of programs**
 ______________________________________________
