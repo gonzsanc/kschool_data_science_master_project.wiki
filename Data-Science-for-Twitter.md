@@ -104,3 +104,5 @@ staff|1|0.4770|0.4770|8.9208|0.0028629|\**
 product|1|0.4578|0.4578|8.5618|0.0034820|\**
 architect|1|0.4474|0.4474|8.3670|0.0038734|\**
 need|1|0.4292|0.4292|8.0271|0.0046670|\**
+
+Work is not among those terms that manifest a linear relationship with the variance in the classification and many others are not. This could be used as a useful recipe to reduce the dimensionality of our data set. However it is also important to determine not only which terms have an influence on the variance but which ones are particular for job offers and not for the rest and which terms are specially frequent on messages not related to job postiions but they are significantly not present on the job vacancy messages.
