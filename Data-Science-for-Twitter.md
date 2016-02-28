@@ -116,8 +116,3 @@ need|1|0.4292|0.4292|8.0271|0.0046670|\**
 Work is not among those terms that manifest a linear relationship with the variance in the classification and many others are not. This could be used as a useful recipe to reduce the dimensionality of our data set. However it is also important to determine not only which terms have an influence on the variance but which ones are particular for job offers and not for the rest and which terms are specially frequent on messages not related to job positions but they are significantly not present on the job vacancy messages.
 
 **Logistic regression** is specially well suited to deal with cateogic data, and gives a different view of the variables relationship that instead of being based upon euclidean distances, it is adjusted probabilistcally.
-
-
-auc <- performance(pr, measure = "auc")
-auc <- auc@y.values[[1]]
-auc
