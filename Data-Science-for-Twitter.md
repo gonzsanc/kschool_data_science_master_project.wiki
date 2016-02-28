@@ -41,6 +41,7 @@ In the previous sections statistically significant differences among non-textual
 Using a simple linear regression model, through _ANOVA_ analysis it's quite easy to outline those terms that have an influence on the jobs classification matrix. The next ANOVA table shows at which degree the term frequencies within each message are influencing its classification as job. Only statistically significative terms are included in the list:
 
 **Analysis of Variance Table**
+
 Stemmed Word|Df|SumSq|MeanSq|F-value|Pr(>F)|Importance
 ---|:---:|:---:|:---:|:---:|:---:|:---:
 appli|1|18.9570|18.9570|354.5494|<2.2e-16|\***
