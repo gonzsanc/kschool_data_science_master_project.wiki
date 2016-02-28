@@ -38,7 +38,15 @@ In the previous sections statistically significant differences among non-textual
 
 **Linear models** describe data through lines between two axis. Linear regression draws a line that represents the average values of a variable depending upon the values that other variables take. Logistic regression produces lines representing probabilities that a variable is affected by other, and in which degree and sense. **Ensemble models** are not based on lines. One of them are decision trees which nodes describe hierarchical dependencies among the variables to also describe the relationships linking them.
 
-Using a simple linear regression model, through _ANOVA_ analysis it's quite easy to outline those terms that have an influence on the jobs classification matrix. The next ANOVA table shows at which degree the term frequencies within each message are influencing its classification as job. Only statistically significative terms are included in the list:
+Using a simple **linear regression** model, through _ANOVA_ analysis it's quite easy to outline those terms that have an influence on the jobs classification matrix. The summary of the model indicates that about 66.84% of the model variance can be explained by the model, the p-value lower than 2.2e-16 means that the statistical significance is very high.
+
+```
+Residual standard error: 0.2312 on 1576 degrees of freedom
+Multiple R-squared:  0.6684,	Adjusted R-squared:  0.5268 
+F-statistic:  4.72 on 673 and 1576 DF,  p-value: < 2.2e-16
+```
+
+The next ANOVA table shows at which degree the term frequencies within each message are influencing its classification as job. Only statistically significative terms are included in the list.
 
 **Analysis of Variance Table**
 
@@ -105,4 +113,4 @@ product|1|0.4578|0.4578|8.5618|0.0034820|\**
 architect|1|0.4474|0.4474|8.3670|0.0038734|\**
 need|1|0.4292|0.4292|8.0271|0.0046670|\**
 
-Work is not among those terms that manifest a linear relationship with the variance in the classification and many others are not. This could be used as a useful recipe to reduce the dimensionality of our data set. However it is also important to determine not only which terms have an influence on the variance but which ones are particular for job offers and not for the rest and which terms are specially frequent on messages not related to job postiions but they are significantly not present on the job vacancy messages.
+Work is not among those terms that manifest a linear relationship with the variance in the classification and many others are not. This could be used as a useful recipe to reduce the dimensionality of our data set. However it is also important to determine not only which terms have an influence on the variance but which ones are particular for job offers and not for the rest and which terms are specially frequent on messages not related to job positions but they are significantly not present on the job vacancy messages.
