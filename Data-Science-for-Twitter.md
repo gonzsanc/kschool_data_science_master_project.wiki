@@ -118,4 +118,4 @@ When dimensionality is a concern and accuracy requierements are permissive, the 
 |**0**|575|30|
 |**1**|38|107|
 
-The results are 95% of hits to classify messages not related to job offers and and accuracy of 64% classifying job related messages. This results are something, but this project aims to anything better.
+The results are 95% of hits to classify messages not related to job offers and and accuracy of 64% classifying job related messages. Those results are anything, but this project aims to something better.
