@@ -108,3 +108,14 @@ A good binary classificator accuracy prediction is the _area under the ROC curve
 Before doing refinement let's take a look at **ensemble** models, and one really straightforward example: _decision trees_. Simple decision trees are not the most complex nor accurate models, but they give a highly understandable visual aid. The next image shows the output of a generic decision tree run with the jobs classification data.
 
 ![Simple Decision Tree Twitter](https://raw.githubusercontent.com/gonzsanc/kschool_data_science_master_project/master/04_Twitter_Data_Science/img/simple_decision_tree.png)
+
+## Bonus: Naive Bayes Classificator
+
+When dimensionality is a concern and accuracy requierements are permissive, the _Niave Bayes Classificator_ is a good choice to build a probabilistic model to classify data. The next table corresponds to the confusion matrix of the Naive Bayes Classificator on the jobs data.
+
+|0|1
+:---:|:---:|:---:
+0|575|30
+1|38|107
+
+The results are 95% of hits to classify messages not related to job offers and and accuracy of 64% classifying job related messages. This results are something, but this project aims to anything better.
