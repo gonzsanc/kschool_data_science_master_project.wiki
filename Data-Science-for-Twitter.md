@@ -101,4 +101,4 @@ The previous linear regression model calculated with least squares has been quit
 
 The logisitic model applied with a cut-off value of 0.5 has a hit rate over 0.82. This increases by 22% the accuracy obtained using least squares linear regression at the first attemp. All the predictions have been performed with different data from the one used to train the model, the results are quite promising. What would happen if the cut-off rate is changed? The ROC curve shows on the Y axis the hit rate against one less the misclassification as jobs of not job related messages (X axis).
 
-[https://raw.githubusercontent.com/gonzsanc/kschool_data_science_master_project/master/04_Twitter_Data_Science/img/logit_simple_ROC.png](Logit ROC curve)
+![Logit ROC curve](https://raw.githubusercontent.com/gonzsanc/kschool_data_science_master_project/master/04_Twitter_Data_Science/img/logit_simple_ROC.png)
