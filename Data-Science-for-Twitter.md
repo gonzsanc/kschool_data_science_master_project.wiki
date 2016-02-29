@@ -111,7 +111,7 @@ Before doing refinement let's take a look at **ensemble** models, and one really
 
 ## Bonus: Naive Bayes Classificator
 
-When dimensionality is a concern and accuracy requierements are permissive, the _Niave Bayes Classificator_ is a good choice to build a probabilistic model to classify data. The next table corresponds to the confusion matrix of the Naive Bayes Classificator on the jobs data.
+When dimensionality is a concern and accuracy requierements are permissive, the _Naive Bayes Classificator_ is a good choice to build a probabilistic model to classify data. The next table corresponds to the confusion matrix of the Naive Bayes Classificator on the jobs data.
 
 |/|0|1|
 |:---:|:---:|:---:|
