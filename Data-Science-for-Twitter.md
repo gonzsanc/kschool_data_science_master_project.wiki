@@ -113,9 +113,9 @@ Before doing refinement let's take a look at **ensemble** models, and one really
 
 When dimensionality is a concern and accuracy requierements are permissive, the _Niave Bayes Classificator_ is a good choice to build a probabilistic model to classify data. The next table corresponds to the confusion matrix of the Naive Bayes Classificator on the jobs data.
 
-|0|1
-:---:|:---:|:---:
-0|575|30
-1|38|107
+|/|0|1|
+|:---:|:---:|:---:|
+|**0**|575|30|
+|**1**|38|107|
 
 The results are 95% of hits to classify messages not related to job offers and and accuracy of 64% classifying job related messages. This results are something, but this project aims to anything better.
