@@ -18,12 +18,6 @@ In the previous sections statistically significant differences among non-textual
 
 **Linear models** describe data through lines between two axis. Linear regression draws a line that represents the average values of a variable depending upon the values that other variables take. Logistic regression produces lines representing probabilities that a variable is affected by other, and in which degree and sense. **Ensemble models** are not based on lines. One of them are decision trees which nodes describe hierarchical dependencies among the variables to also describe the relationships linking them.
 
-
-
-## Linear and Ensemble Models
-
-**Linear models** describe data through lines between two axis. Linear regression draws a line that represents the average values of a variable depending upon the values that other variables take. Logistic regression produces lines representing probabilities that a variable is affected by other, and in which degree and sense. **Ensemble models** are not based on lines. One of them are decision trees which nodes describe hierarchical dependencies among the variables to also describe the relationships linking them.
-
 Using a simple **linear regression** model, through _ANOVA_ analysis it's quite easy to outline those terms that have an influence on the jobs classification matrix. The summary of the model indicates that about 66.84% of the model variance can be explained by the model, the p-value lower than 2.2e-16 means that the statistical significance is very high.
 
 ```
