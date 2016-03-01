@@ -120,4 +120,4 @@ When dimensionality is a concern and accuracy requierements are permissive, the 
 
 The results are 95% of hits to classify messages not related to job offers and and accuracy of 64% classifying job related messages. Those results are anything, but this project aims to something better.
 
-The source code of this section can be found [**here**](https://github.com/gonzsanc/kschool_data_science_master_project/tree/master/04_Twitter_Data_Science).
+The source code of this section can be found [**here**](https://github.com/gonzsanc/kschool_data_science_master_project/blob/master/04_Twitter_Data_Science/Twitter_006_001_Data_Science.R).
