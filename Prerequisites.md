@@ -17,3 +17,4 @@ ______________________________________________
 - http://www.r-bloggers.com/
 - http://stackoverflow.com/
 - https://www.packtpub.com/packtlib - I love their books and highly recommend subscribing to their newsletter to receive daily terrific discounts and offers.
+- [Unicode characters on Wikipedia](https://en.wikipedia.org/wiki/List_of_Unicode_characters)
