@@ -105,7 +105,7 @@ The logisitic model applied with a cut-off value of 0.5 has a hit rate over 0.82
 
 A good binary classificator accuracy prediction is the _area under the ROC curve_ that in this case is 0.78, somewhat good, but not excellent yet.
 
-Before doing refinement let's take a look at **ensemble** models, and one really straightforward example: _decision trees_. Simple decision trees are not the most complex nor accurate models, but they give a highly understandable visual aid. The next image shows the output of a generic decision tree run with the jobs classification data.
+Before refining let's take a look at the **ensemble** models with one really straightforward example: _decision trees_. Simple decision trees are not the most complex nor accurate models, but they give a highly understandable visual aid. The next image shows the output of a generic decision tree run over the jobs classification data.
 
 ![Simple Decision Tree Twitter](https://raw.githubusercontent.com/gonzsanc/kschool_data_science_master_project/master/04_Twitter_Data_Science/img/simple_decision_tree.png)
 
