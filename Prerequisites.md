@@ -11,3 +11,8 @@ ______________________________________________
 ______________________________________________
 - **Twitter Developer Account** - Needed to get the API keys (credentials) and access Twitter automatically with R: <https://dev.twitter.com/>
 - **Example** of how to **setup** Twitter for Developers: <https://dev.twitter.com/oauth/overview/application-owner-access-tokens> 
+
+**Useful Links and resources**
+______________________________________________
+- http://www.r-bloggers.com/
+- http://stackoverflow.com/
