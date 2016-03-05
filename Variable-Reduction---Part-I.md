@@ -101,8 +101,24 @@ get.standard.record <- function(columnNames,dataFrame){
   dataFrame[[cna]] <- 0
   dataFrame <- dataFrame[,order(names(dataFrame))]
   
-return (colnames(dataFrame))
+return (dataFrame)
 }
 ```
 
-The precedent function could be improved to handle those term document matrices not containing any of the provided terms. For the purpose of this study it is not needed. Now with the previous function equal structure data sets are always assured solving in this way any variable difference related warning and error that could be caused by data sets with different features processed in predicitve models. Notice also that the column names are sorted ascending to prevent issues related to misplaced columns.
+The precedent function could be improved to handle those term document matrices not containing any of the provided terms. For the purpose of this study it is not needed. Now with the previous function equal structure data sets are always assured solving in this way any variable difference related warning and error that could be caused by data sets with different features processed in predicitve models. Notice also that the column names are sorted ascending to prevent issues related to misplaced columns. To take one example, the _job_test_ object is a lisft from a tem documen matrix that has several thousand columns, but it does not has the "NA" one which is included in the ANOVA list of relevant terms, corresponding to the variable _jobs_signficative_terms_. In order to convert the _job_test_ list into the standard record structure, it is only needed to write the next line:
+
+```{r}
+> colnames(get.standard.record(jobs_signficative_terms,job_test))
+
+[1] "account"    "administr"  "advisor"    "agent"      "alert"      "analyst"   
+[7] "appli"      "architect"  "area"       "assist"     "associ"     "cashier"   
+[13] "cdl"        "center"     "central"    "commerci"   "compani"    "consult"   
+[19] "corpor"     "custom"     "dalla"      "descript"   "design"     "develop"   
+[25] "engin"      "execut"     "exp"        "fit"        "freelanc"   "full"      
+[31] "gift"       "healthcar"  "hire"       "hospit"     "job"        "jobsearch" 
+[37] "join"       "latest"     "locat"      "london"     "manag"      "manufactur"
+[43] "NA"         "need"       "opportun"   "posit"      "product"    "properti"  
+[49] "recruit"    "repres"     "right"      "secur"      "skill"      "specialist"
+[55] "staff"      "tech"       "technician" "unit"       "vacanc"     "view"      
+[61] "want"      
+```
