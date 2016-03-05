@@ -105,4 +105,4 @@ return (colnames(dataFrame))
 }
 ```
 
-The precedent function could be improved to handle those term document matrices not containing any of the provided terms. For the purpose of this study it is not needed. Now whith the previous function equal structure data sets are always assured solving in this way any variable difference related warning and error that could be caused by data sets with different features processed in predicitve models.
+The precedent function could be improved to handle those term document matrices not containing any of the provided terms. For the purpose of this study it is not needed. Now with the previous function equal structure data sets are always assured solving in this way any variable difference related warning and error that could be caused by data sets with different features processed in predicitve models.
