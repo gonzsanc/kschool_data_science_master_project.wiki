@@ -87,7 +87,7 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 
 From more than 6,000 stemmed terms now the sample will only work with 60 of them. With this simple step the elements to study have been reduced by two orders taking only those which p-value is lower than 0.01.
 
-Another existing problem is that each tweet has a particular group of terms, not necessarily shared with the other tweets. In particular, it is not guaranteed that between two randomly selected sets the terms contained within will be the same. This is a problem because in this model the terms are the variables and for this reason it should be expected that the same variables exist across any of the samples to study. To solve this issue, all the samples will be transformed into a standard record which columns will be a fixed set of terms, and the terms will be those selected from the ANOVA table above. For that purpose the next functions will be used.
+Another existing problem is that each tweet has a specific group of terms, not necessarily shared with the other tweets. In particular, it is not guaranteed that between two randomly selected sets the terms contained within will be the same. This is a problem because in this model the terms are the variables and for this reason it is expected that the same variables must exist in each of the samples to study. To solve this issue, all the samples will be transformed into a standard record, a table which columns will be a fixed set of terms. The terms will be those selected from the ANOVA table above to ensure no irrelevant features creep in. For that purpose the next functions will be used.
 
 ```{r}
 #Creates an empty table with the specified column names.
