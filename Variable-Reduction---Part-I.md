@@ -122,3 +122,8 @@ The precedent function could be improved to handle those term document matrices 
 [55] "staff"      "tech"       "technician" "unit"       "vacanc"     "view"      
 [61] "want"      
 ```
+
+## Logistic Regression
+The sample has been divide in two parts. The first one is to train the model and has a total of 2,250 rows. The second one is intended to test and verify the model. Both samples have been generated using a random selection of the complete set of extracted tweets.
+
+The model tries to predict whether a message is a job offer or not. The only variables used to predict are term frequencies so far. It would be interesting to include additional generic features that trascend the specific captured tweets, balancing the sample and verify how transformed data will respond to various models. The first step has been to reduce the dimensionality by taking only those temrs (columns in our dataset) that appeared on the ANOVA table causing any degree of variability on the data and p-value under 0,01.
