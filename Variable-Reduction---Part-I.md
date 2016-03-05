@@ -90,18 +90,19 @@ From more than 6,000 stemmed terms now the sample will only work with 60 of them
 Another existing problem is that each tweet has a specific group of terms, not necessarily shared with the other tweets. In particular, it is not guaranteed that between two randomly selected sets the terms contained within will be the same. This is a problem because in this model the terms are the variables and for this reason it is expected that the same variables must exist in each of the samples to study. To solve this issue, all the samples will be transformed into a standard record, a table which columns will be a fixed set of terms. The terms will be those selected from the ANOVA table above to ensure no irrelevant features creep in. For that purpose the next functions will be used.
 
 ```{r}
-#Creates an empty table with the specified column names.
-create.empty.dynamic.table <- function (columnNames){
-  m <- matrix( nrow = 0, ncol = length(columnNames))
-  m <- as.data.table (m)
-  colnames(m) <- columnNames
-  return (m)
-}
-
 #Generates a standard record
+#This function takes a dataframe and a list of columns
+#Only those columns of the dataframe matching the list are preserved, the rest are removed.
+#The columns from the list missing in the dataframe are dynamically added with value equal to zero.
 get.standard.record <- function(columnNames,dataFrame){
-  m <- create.empty.dynamic.table(columnNames)
-  m <- rbind(m,as.data.frame(dataFrame))[,columnNames]
-  return (m)
+  dfColumns <- Reduce(intersect, list(colnames(dataFrame),columnNames))
+  dataFrame <- data.frame(dataFrame[,dfColumns])
+  cna= setdiff(columnNames,dfColumns) 
+  dataFrame[[cna]] <- 0
+  dataFrame <- dataFrame[,order(names(dataFrame))]
+  
+return (colnames(dataFrame))
 }
 ```
+
+The precedent function could be improved to handle those term documen matrices not containing any of the provided terms. For the purpose of this study it is not needed.
