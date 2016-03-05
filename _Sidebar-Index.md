@@ -15,3 +15,4 @@
 3. **Twitter Data Analysis**
   1. [How the Extracted Data Looks Like](https://github.com/gonzsanc/kschool_data_science_master_project/wiki/How-The-Extracted-Datasets-Look-Like)
   2. [Data Science for Twitter](https://github.com/gonzsanc/kschool_data_science_master_project/wiki/Data-Science-for-Twitter)
+  3. [Variable Reduction - Part I](https://github.com/gonzsanc/kschool_data_science_master_project/wiki/Variable-Reduction---Part-I)
