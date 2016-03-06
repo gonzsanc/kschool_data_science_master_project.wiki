@@ -141,7 +141,5 @@ Prediction   0   1
          0 591  61
          1  22  76
 ```
-
 ROC curve and AUC level in red.
-
 ![ROC curve AUC](https://raw.githubusercontent.com/gonzsanc/kschool_data_science_master_project/master/04_Twitter_Data_Science/img/roc_logistic_02.png)
