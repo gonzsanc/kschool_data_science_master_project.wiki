@@ -127,3 +127,17 @@ The precedent function could be improved to handle those term document matrices 
 The sample has been divided in two parts. The first one is to train the model and has a total of 2,250 rows. The second one is intended to test and verify the model and has 750 rows. Both samples have been generated using a random selection of the complete set of extracted tweets.
 
 The model tries to predict whether a message is a job offer or not. The only variables used to predict are term frequencies so far. It would be interesting to include additional generic features that trascend the specific captured tweets, also balancing the sample and verifying how transformed data will respond to various models. The first step has been to reduce the dimensionality by taking only those terms(columns in our dataset) that appeared on the ANOVA table, causing any degree of variability on the data and p-value under 0,01.
+
+After reducing the features to the selected terms from the ANOVA table, the prediction accuracy is improved and the main accuracy reaches an precision of 88.93%. However the positive precision accuracy rate is still good but not impressive(71,05%). The ROC's AUC is now 87.31%. All the calculus have been done on a different data set not used during the training process.
+
+```{r}
+Call:
+glm(formula = jobs_raw_train$is_job_offer ~ ., family = binomial(link = "logit"), 
+    data = as.data.frame(job_train))
+
+> confusionMatrix(jobs.fitted.results,jobs_raw_test$is_job_offer,positive = "1" )$table
+        Reference
+Prediction   0   1
+         0 591  61
+         1  22  76
+```
