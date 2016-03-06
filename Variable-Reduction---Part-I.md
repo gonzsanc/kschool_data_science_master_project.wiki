@@ -95,13 +95,23 @@ Another existing problem is that each tweet has a specific group of terms, not n
 #Only those columns of the dataframe matching the list are preserved, the rest are removed.
 #The columns from the list missing in the dataframe are dynamically added with value equal to zero.
 get.standard.record <- function(columnNames,dataFrame){
-  dfColumns <- Reduce(intersect, list(colnames(dataFrame),columnNames))
-  dataFrame <- data.frame(dataFrame[,dfColumns])
-  cna= setdiff(columnNames,dfColumns) 
-  dataFrame[[cna]] <- 0
+  
+  dataFrame <- as.data.frame(dataFrame)
+  #print (dataFrame)
+
+  cols <- !(names(dataFrame) %in% columnNames)
+  for(i in names(dataFrame)[cols]) {
+    dataFrame[,i] <- NULL
+  }
+
+  cols <- jobs_signficative_terms[!(columnNames %in% names(dataFrame))]
+  for(i in cols) {
+    dataFrame[,i] <- 0
+  }
+  
   dataFrame <- dataFrame[,order(names(dataFrame))]
   
-return (dataFrame)
+  return (dataFrame)
 }
 ```
 
