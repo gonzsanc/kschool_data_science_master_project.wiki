@@ -73,3 +73,11 @@ p     0   1
   0 572  37
   1  41 100
 ```
+It seems that the data is not improved by resampling, and that it had an important improvement when reducing dimensionality.
+
+The last data set improvement will be focused on two main aspects:
+
+1. Factor reduction to reduce noise and capture the signal within a few variables.
+2. Addition of other variables not related to term frequency.
+
+The source code [here](https://github.com/gonzsanc/kschool_data_science_master_project/blob/master/04_Twitter_Data_Science/Twitter_006_002_Data_Optimization.R) includes all the examples and much more. 
