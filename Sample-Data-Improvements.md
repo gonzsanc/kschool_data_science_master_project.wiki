@@ -1,5 +1,4 @@
-## Balancing and Normalization
-
+## Balancing samples
 The tests have been performed until now with a partial transformation, removing non alphabetical symbols and stemming words. The terms frequency was minimally also used to filter the variables of study. 
 
 From the 3,000 tweets analyzed only a 14,30% of them were actually job position openings, and the other 85,70% were a collection of tweets about miscellaneous topics. 
@@ -30,4 +29,47 @@ cm$table
 Prediction   0   1
          0 605  86
          1   8  51
+```
+Searching better results the sample data was rebalanced by taking all the positive results and a similar size set of negative results to have a balanced data set. In order to test the new samples they were processed with logistic regression, gbm and random forest predictors.
+
+```{r}
+#Main balancing sript:
+indexj1 <- which (jobs_raw_train$is_job_offer==1)
+indexj0 <- which (jobs_raw_train$is_job_offer==0)
+j1 <- jobs_raw_train[indexj1]
+set.seed(12345)
+j0 <- jobs_raw_train[sample(indexj0,nrow(j1))]
+set.seed(12345)
+jobs_raw_train <- sample(rbind (j1,j0))
+
+#Explicitly: Not using those datasets anymore..
+rm(j0)
+rm(j1)
+
+job_train <- as.data.table(job_train)
+j1 <- job_train[indexj1]
+set.seed(12345)
+j0 <- job_train[sample(indexj0,nrow(j1))]
+set.seed(12345)
+job_train <- as.data.frame(sample(rbind (j1,j0)))
+
+#Explicitly: Not using those datasets anymore..
+rm(j0)
+rm(j1)
+
+#Random Forest Test:
+bestmtry <- tuneRF(job_train,jobs_raw_train$is_job_offer_factor, ntreeTry=2000, 
+                              stepFactor=2,improve=0.001, trace=TRUE, plot=TRUE, 
+                              dobest=F)
+
+jobs.rf  <-randomForest(jobs_raw_train$is_job_offer_factor ~ .,data=job_train, mtry=14, 
+                        ntree=2000, 
+                        keep.forest=TRUE, importance=TRUE,test=rbind(jobs_raw_test$is_job_offer_factor,job_test))
+
+p <- predict(jobs.rf,job_test)
+table(p,jobs_raw_test$is_job_offer )
+#Result:
+p     0   1
+  0 572  37
+  1  41 100
 ```
