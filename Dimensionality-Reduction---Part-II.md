@@ -101,5 +101,43 @@ limit develop
 
 ```
 
+And, therefore the model formula looks like this:
+```{r}
+fit.gbm2 <- gbm( jobs_raw_train$is_job_offer ~  
+                   #gouping most influencing variables among them.
+                   appli*alert + appli*job + appli*recruit + appli*opportun+
+                   appli*vacanc + appli*administr+appli*develop
+                   +alert*job + alert*recruit + alert*opportun+alert*vacanc+
+                   alert*administr+alert*develop+
+                  job*recruit + job*opportun + job*vacanc+job*hire+job*administr+
+                   job*develop+job*advisor +  job*assist+job*applic
+                 +job*hire+
+                  #grouping most influencing variables among their asssociated words
+                   appli*hire + 
+                   alert*need + alert*technician  +
+                   jobsearch + job*jobsearch + 
+                   administr*assist  + administr*opportun 
+                   + administr*corpor  
+                   +recruit*limit + recruit*develop
+                   
+                                  , data=job_train, 
+                 dist="adaboost", n.tree = 50000,
+                 shrinkage = 0.001, train.fraction = 0.7)
 
+fit.gbm1 <- fit.gbm2
+par(ask=T)
+#Perf provides the expected number of trees, but this measure is not exact
+perf <- gbm.perf(fit.gbm1)
+#Best performance "perf" iterations...
+p <- predict(fit.gbm1, job_test, n.trees = perf)
+p <- ifelse (p>=0.5,1,0)
+#p <- ifelse(rescale(p)>=0.5,1,0)
+cm <- confusionMatrix(p,jobs_raw_test$is_job_offer )
+cm$table
 
+#Reference
+#Prediction   0   1
+#0 606  85
+#1   7  52
+
+```
