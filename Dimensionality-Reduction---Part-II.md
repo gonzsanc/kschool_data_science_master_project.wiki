@@ -47,3 +47,59 @@ rm(j1)
 #Optionally removing sparsity (a bit improves the results, but it generally makes it worse):
 job_train  <- removeSparseTerms(job_train,0.995)
 ```
+A simple linear regression model is enough to analyze again the anova output and delimit the terms to be included in the model.
+
+```{r}
+fit.lm <- lm(jobs_raw_train$is_job_offer ~ . ,data=job_train)
+p <- predict(fit.lm,job_test)
+table(ifelse(p>=0.5,1,0),jobs_raw_test$is_job_offer)
+
+s <- anova(fit.lm)
+#etc...
+```
+The results from the anova fuction are linked to their respective conceps. Two additional columns are calculated to have the relative weitgh of each squared sum and the cumulative sum as well.
+
+```  
+df      sumsq     meansq     fvalue       pvalue     terms    sumsqRel sumsqRelacum
+  1:  1 18.9415977 18.9415977 356.458717 7.733461e-72     appli 0.111186374    0.1111864
+  2:  1 14.4657731 14.4657731 272.228932 1.542334e-56     alert 0.084913474    0.1960998
+  3:  1 12.7545444 12.7545444 240.025610 1.686247e-50       job 0.074868634    0.2709685
+  4:  1  6.0962848  6.0962848 114.724951 6.861211e-26 administr 0.035784933    0.3067534
+  5:  1  5.7190754  5.7190754 107.626311 1.945347e-24   recruit 0.033570730    0.3403241
+ ---                                                                                    
+115:  1  0.2182988  0.2182988   4.108128 4.284564e-02      food 0.001281405    0.8353358
+116:  1  0.2148444  0.2148444   4.043120 4.452180e-02      math 0.001261127    0.8365969
+117:  1  0.2089743  0.2089743   3.932651 4.753057e-02   graduat 0.001226670    0.8378236
+118:  1  0.2060400  0.2060400   3.877433 4.911430e-02      feel 0.001209446    0.8390331
+119:  1  0.2058125  0.2058125   3.873150 4.923942e-02      quit 0.001208111    0.8402412
+```
+
+All the 119 terms have gone through linear, logistic, random forest and gradient boosting models, having the gradient booster model outperformed the rest. Instead of reducing the sample size or the factor size by groping in principal components, grouping together conditionally the variables has been another hitting ratio improvement. It has been taken into account the ANOVA output and also the association among terms in the documents. Associated terms have been also computed in pairs.
+
+```{r}
+findAssocs(job_train.dtm,head(fit.lm.coefficients$terms,n=5),0.15)
+
+$appli
+hire click 
+0.32  0.24 
+
+$alert
+london       need technician    project 
+0.18       0.18       0.17       0.15 
+
+$job
+jobsearch    london 
+0.25      0.17 
+
+$administr
+assist   system  univers opportun   corpor    organ 
+0.28     0.19     0.19     0.17     0.16     0.16 
+
+$recruit
+limit develop 
+0.17    0.16 
+
+```
+
+
+
