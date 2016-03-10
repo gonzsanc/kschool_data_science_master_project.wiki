@@ -17,3 +17,4 @@
   2. [Data Science for Twitter](https://github.com/gonzsanc/kschool_data_science_master_project/wiki/Data-Science-for-Twitter)
   3. [Dimensionality Reduction - Part I](https://github.com/gonzsanc/kschool_data_science_master_project/wiki/Variable-Reduction---Part-I)
   4. [Sample Data Improvements](https://github.com/gonzsanc/kschool_data_science_master_project/wiki/Sample-Data-Improvements)
+  5. [Dimensionality Reduction - Part II](https://github.com/gonzsanc/kschool_data_science_master_project/wiki/Dimensionality-Reduction---Part-II)
