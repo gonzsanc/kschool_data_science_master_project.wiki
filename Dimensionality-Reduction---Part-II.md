@@ -150,5 +150,5 @@ Prediction   0   1
            1   3  34
 ```
 
-## Fine Tuning Gradien Boosting Machine
+## Fine-Tuning the Gradient Boosting Machine
 With an approximate 15% of misclassification rate for positive predictions over out of the training set test data, the system still requires strong human intervention in order to polish the output up. That hit ratio may be considered acceptable within the scope of this exercise. The following parts will gear towards refining the model and creating applied interactive visualization dashboards.
