@@ -153,4 +153,4 @@ Prediction   0   1
 ## Fine-Tuning the Gradient Boosting Machine
 With an approximate 15% of misclassification rate for positive predictions over out of the training set test data, the system still requires strong human intervention in order to polish the output up. That hit ratio may be considered acceptable within the scope of this exercise. The following parts will gear towards refining the model and creating applied interactive visualization dashboards.
 
-The paper about [Boosted Regression Trees for ecological modeling](https://cran.r-project.org/web/packages/dismo/vignettes/brt.pdf) by _Jane Elith and John Leathwick_ seems quite interesting, enough to give it a try and use it as initial guide to analyze the current model.
+The paper about [Boosted Regression Trees for ecological modeling](https://cran.r-project.org/web/packages/dismo/vignettes/brt.pdf) by _Jane Elith_ and _John Leathwick_ seems quite interesting, enough to give it a try and use it as initial guide to analyze the current model.
