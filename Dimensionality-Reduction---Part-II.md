@@ -140,7 +140,7 @@ Prediction   0   1
            0 606  85
            1  7  52
 ```
-According to the confusion matrix the TP hit ratio is over 85% again, mark only surpassed using the sparsity reduction function but at the expense of a significative reduction of the model sensibility:
+According to the confusion matrix the TP hit ratio is over 85% again. This hit rate is meaningful because of its similarity with the accumulated linear regression _ANOVA_ variablity table above(84%), got using least squares function. The 85% mark was only surpassed using the sparsity reduction function, but at the expense of a significative reduction of the model sensibility:
 
 ```
 Confusion Matrix:
@@ -152,3 +152,5 @@ Prediction   0   1
 
 ## Fine-Tuning the Gradient Boosting Machine
 With an approximate 15% of misclassification rate for positive predictions over out of the training set test data, the system still requires strong human intervention in order to polish the output up. That hit ratio may be considered acceptable within the scope of this exercise. The following parts will gear towards refining the model and creating applied interactive visualization dashboards.
+
+The paper about [Boosted Regression Trees for ecological modeling](https://cran.r-project.org/web/packages/dismo/vignettes/brt.pdf) seems quite interesting, enough to give it a try and use it as initial guide to analyze the current model.
