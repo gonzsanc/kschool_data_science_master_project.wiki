@@ -9,7 +9,7 @@ Several methods have been tried to reduce dimensionality beyond the reduction to
 5. Linear regression coefficient analysis
 6. Sample data set rebalancing to find an optimal ration between positive and negative records.
 
-All of the previos techniques have not improved the results. Probably the data set is still small (3,000 messages in all), and what it would be adivsable is to increase the samples in order to get better fit models. Maybe, one of the more intersting pieces of code wrote is the rebalancing algorithm improvement that is presented next:
+All of the previos techniques have not improved the results. Probably the data set is still small (3,000 messages in all), and what it would be adivsable is to increase the samples in order to get better fit models. Some sparsity reduction lead to a higher TP (true positive) hit ratio of more than 90% but offering worse sensitivity, with a reduction of up to 1/3 of the TP detected previously. Maybe, one of the more intersting pieces of code wrote while analyzing the dimensionality reduction is the rebalancing algorithm improvement that is presented next:
 
 ```{r}
 REBALANCING
@@ -135,9 +135,20 @@ p <- ifelse (p>=0.5,1,0)
 cm <- confusionMatrix(p,jobs_raw_test$is_job_offer )
 cm$table
 
-#Reference
-#Prediction   0   1
-#0 606  85
-#1   7  52
+Confusion Matrix:
+Prediction   0   1
+           0 606  85
+           1  7  52
+```
+According to the confusion matrix the TP hit ratio is over 85% again, mark only surpassed using the sparsity reduction function but at the expense of a significative reduction of the model sensibility:
 
 ```
+Confusion Matrix:
+Sparsity reduction function.
+Prediction   0   1
+           0 610 103
+           1   3  34
+```
+
+## Fine Tuning Gradien Boosting Machine
+With an approximate 15% of misclassification rate for positive predictions over out of the training set test data, the system still requires strong human intervention in order to polish the output up. That hit ratio may be considered acceptable within the scope of this exercise. The following parts will gear towards refining the model and creating applied interactive visualization dashboards.
