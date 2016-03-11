@@ -29,7 +29,7 @@ set.seed(12345)
 #Tweet and other Twitter objects collection:
 jobs_raw_train <- sample(rbind (j1,j0))
 
-Explicitly: Not using those datasets anymore..
+#Explicitly: Not using those datasets anymore..
 rm(j0)
 rm(j1)
 
@@ -41,11 +41,11 @@ job_train <- do.call(tm:::c.DocumentTermMatrix, list(j0,j1) )
 set.seed(12345)
 job_train <-job_train [sample(c(seq(1,job_train$nrow))),]
 
-Explicitly: Not using those datasets anymore..
+#Explicitly: Not using those datasets anymore..
 rm(j0)
 rm(j1)
 #Optionally removing sparsity (a bit improves the results, but it generally makes it worse):
-job_train  <- removeSparseTerms(job_train,0.995)
+#job_train  <- removeSparseTerms(job_train,0.995)
 ```
 A simple linear regression model is enough to analyze again the anova output and delimit the terms to be included in the model.
 
