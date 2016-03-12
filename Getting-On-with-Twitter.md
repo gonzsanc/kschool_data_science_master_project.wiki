@@ -6,8 +6,9 @@ After setting up the [prerequisites](https://github.com/gonzsanc/kschool_data_sc
 # Original idea and more info:
 # http://pablobarbera.com/blog/archives/1.html
 
-#Load required library.
+#Load required libraries.
 library(ROAuth)
+require(XML)
 
 #Get Twitter API credentials from XML file.
 dfCredentials <- xmlToDataFrame(doc ="twitter_credentials.xml" )
