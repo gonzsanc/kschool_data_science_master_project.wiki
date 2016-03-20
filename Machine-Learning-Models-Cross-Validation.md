@@ -66,3 +66,5 @@ job_train.f <- cbind(jobs_raw_train$is_job_offer,job_train)
 ```
 
 The _job_train_ and _job_test_ objects are document term matrices converted into data.frame objects with identical column structure (the columns are filled with zeros when missing in the original data set). Those data sets will be used to train and test the _gradient boosting machine_, continuing with the model refinement as left in the previous section.
+
+Even if the linear regression model used to chase the data variability is too basic, the results are sufficient and not random. The confusion matrix generated has an accuracy of over 90% and 65% for non job-related and job-related messages.
