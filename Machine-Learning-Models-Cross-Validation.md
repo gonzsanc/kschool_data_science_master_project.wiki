@@ -335,3 +335,16 @@ job_test <- get.standard.record(
 
 job_train.f <- cbind(jobs_raw_train$is_job_offer,job_train)
 ```
+
+And now the _dismo_ package is put to work on finding features to be exluded. The total number of variables is 119, and the relative influence histogram shows at least that 40 of them have a contribution higher than 1e-2. For this reason the process is configured so that it tests it by dropping from 1 to up to 80 features. This process takes so long, so it's time for a coffe and to continue working on another machine or opening another RStudio instance. And as a preventive action the optimization is started with only 5 drops configured, and it will be increased exponentially in case more drops are required.
+
+```{r}
+> variablesToDrop <- 5
+> job_train.simplified.52 <- gbm.simplify(job_train.tc5.lr005, n.drops = variablesToDrop)
+
+gbm.simplify - version 2.9 
+simplifying gbm.step model for jobs_raw_train$is_job_offer with 119 predictors and 2250 observations 
+original deviance = 0.4487(0.0176)
+a fixed number of 5 drops will be tested
+creating initial models...
+```
