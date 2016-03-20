@@ -433,7 +433,8 @@ For this step, the rebalancing function is included again with some minor change
 ```{r}
 #REBALANCING
 #No rebalancing
-RebalancingFactor = 0.01 #ratio -> jobs/nojobs
+#Factor -> jobs/nojobs
+RebalancingFactor = 0.01 
 
 #Which messages for training are jobs offers and which are not.
 indexj1 <- which (jobs_raw_train$is_job_offer==1)
@@ -458,7 +459,8 @@ rm(j0)
 rm(j1)
 
 #Document term  matrix
-#Now an additional DTM 
+#Now an additional DTM is created containing the TF-IDF scores instead of term frequencies.
+#Most sparse terms are also discarded.
 job_train.tfidf.corpus  <- Corpus(VectorSource(job_train.tfidf$textProcessed))
 job_train.tfidf.dtm <- getTfidffromCorpus(job_train.tfidf.corpus)
 job_train.tfidf.dtm.df <- as.data.frame(as.matrix(job_train.tfidf.dtm))
@@ -473,9 +475,10 @@ job_test.tfidf.dtm.df <- as.data.table(job_test.tfidf.dtm.df)
 job_test.tfidf.dtm.df <- get.standard.record(colnames(job_train.tfidf.dtm.df),job_test.tfidf.dtm.df)
 job_test.tfidf.dtm.nonsparse.dt <- get.standard.record(colnames(job_train.tfidf.dtm.nonsparse.dt),job_test.tfidf.dtm.df)
 
-
+#The fit lm is a generic way to test the predictive potential of the data...
 fit.lm <- lm(job_train.tfidf$is_job_offer ~ . ,data=job_train.tfidf.dtm.nonsparse.dt)
 p <- predict(fit.lm,job_test.tfidf.dtm.nonsparse.dt)
 table(ifelse(p>=0.5,1,0),jobs_raw_test$is_job_offer)
-
 ```
+
+With the new TF-IDF objects, the dimensionality reduction needs to be done before the document term matrix is created. As foresaid, the sample rebalancing did not offer a good approach, while sparsity reduction prior to calculate the terms TF-IDF scores lead to much better preliminary _lm_ predictions. For that reason the predictive potential of the data prepared in this manner is the next step the project will examine.
