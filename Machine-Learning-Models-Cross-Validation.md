@@ -21,6 +21,7 @@ require(gbm)
 
 #Data (from Microsoft Onedrive - see prerequisites section)
 load ("./TwitterData/003_iii_rda/sample.jobs.messages.processed.rda")
+load("./TwitterData/003_iii_rda/sample.job.messages.corpus.rda")
 
 #[...]
 
@@ -58,4 +59,4 @@ job_test <- get.standard.record(dataFrame = job_test,columnNames = colnames(job_
 job_train.f <- cbind(jobs_raw_train$is_job_offer,job_train)
 ```
 
-The job_train and job_test objects are document term matrices converted into data.frame objects with identical column structure (the columns are filled with zeros when missing in the original data set). Those data sets will be used to train and test the _gradient boosting machine_, continuing with the model refinement as left in the previous section.
+The _job_train_ and _job_test_ objects are document term matrices converted into data.frame objects with identical column structure (the columns are filled with zeros when missing in the original data set). Those data sets will be used to train and test the _gradient boosting machine_, continuing with the model refinement as left in the previous section.
