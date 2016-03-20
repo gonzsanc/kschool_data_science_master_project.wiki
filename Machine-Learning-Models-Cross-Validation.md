@@ -34,7 +34,12 @@ load("./TwitterData/003_iii_rda/sample.job.messages.dtm.rda")
 #ANOVA analysis to reduce dimensionality through coefficients matrix.
 fit.lm <- lm(jobs_raw_train$is_job_offer ~ . ,data=job_train)
 p <- predict(fit.lm,job_test)
-#table(ifelse(p>=0.5,1,0),jobs_raw_test$is_job_offer)
+
+table(ifelse(p>=0.5,1,0),jobs_raw_test$is_job_offer)
+     0   1
+  0 588  67
+  1  25  70
+
 s <- anova(fit.lm)
 
 #Gets significant columns
