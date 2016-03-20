@@ -22,6 +22,7 @@ require(gbm)
 #Data (from Microsoft Onedrive - see prerequisites section)
 load ("./TwitterData/003_iii_rda/sample.jobs.messages.processed.rda")
 load("./TwitterData/003_iii_rda/sample.job.messages.corpus.rda")
+load("./TwitterData/003_iii_rda/sample.job.messages.dtm.rda")
 
 #[...]
 
