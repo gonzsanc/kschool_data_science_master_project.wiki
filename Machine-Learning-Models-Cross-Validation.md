@@ -336,14 +336,14 @@ job_test <- get.standard.record(
 job_train.f <- cbind(jobs_raw_train$is_job_offer,job_train)
 ```
 
-And the model is redone with the reduced columns, adding a bit more trees to it to compare if any notable improvement is achieved:
+And the model is redone with the reduced columns, adding a bit more trees to it to compare if any notable improvement is achieved, also increasing the tree complexity to test it:
+
 ```{r}
-#Redoing the model
->job_train.tc5.lr005 <- gbm.step(
->  data=job_train.f, gbm.x = 2:ncol(job_train.f), gbm.y = 1,
->  family = "bernoulli", tree.complexity = 5,
->  learning.rate = 0.001, bag.fraction = 0.5)
- 
+> job_train.tc5.lr005 <- gbm.step(
++ data=job_train.f, gbm.x = 2:ncol(job_train.f), gbm.y = 1,
++ family = "bernoulli", tree.complexity = 8,
++ learning.rate = 0.003, bag.fraction = 0.5)
+
  GBM STEP - version 2.9 
  
 Performing cross-validation optimisation of a boosted regression tree model 
@@ -355,8 +355,11 @@ creating 10 initial models of 50 trees
 total mean deviance =  0.7719 
 tolerance is fixed at  8e-04 
 ntrees resid. dev. 
-50    0.7506 
+50    0.7132 
 now adding trees... 
+100   0.6741 
+150   0.6452 
+200   0.6223 
 ...
 ...
 ```
