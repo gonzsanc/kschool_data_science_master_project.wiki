@@ -20,3 +20,4 @@ At the end of the chapter, the TF-IDF (term frequency - inverse document frequen
 99   0.1388889    0.998 551  62  65 72
 100 -0.9047619    0.999 493 120  74 63
 ```
+The sparsity coefficient chosen is 0.98, that even if the TP hit ratio is a bit lower than the 0.970 one, the TP absolute number is higher than it by over 35%.
