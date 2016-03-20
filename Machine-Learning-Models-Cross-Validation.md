@@ -58,4 +58,4 @@ job_test <- get.standard.record(dataFrame = job_test,columnNames = colnames(job_
 job_train.f <- cbind(jobs_raw_train$is_job_offer,job_train)
 ```
 
-The job_train and job_test objects are document term matrices converted into data.frame objects with identical column structure (the columns are filled with zeros when missing in the original data set). Those data sets will be used to train and test the _gradient boosting machine__, continuing with the model refinement as left in the previous section.
+The job_train and job_test objects are document term matrices converted into data.frame objects with identical column structure (the columns are filled with zeros when missing in the original data set). Those data sets will be used to train and test the _gradient boosting machine_, continuing with the model refinement as left in the previous section.
