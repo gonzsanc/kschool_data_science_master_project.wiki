@@ -339,7 +339,7 @@ job_train.f <- cbind(jobs_raw_train$is_job_offer,job_train)
 And the model is redone with the reduced columns, adding a bit more trees to it to compare if any notable improvement is achieved, also increasing the tree complexity to test it:
 
 ```{r}
-> job_train.tc5.lr005 <- gbm.step(
+> job_train.tc5.lr003 <- gbm.step(
 + data=job_train.f, gbm.x = 2:ncol(job_train.f), gbm.y = 1,
 + family = "bernoulli", tree.complexity = 8,
 + learning.rate = 0.003, bag.fraction = 0.5)
@@ -362,4 +362,35 @@ now adding trees...
 200   0.6223 
 ...
 ...
+7100   0.4522 
+fitting final gbm model with a fixed number of 7100 trees for jobs_raw_train$is_job_offer
+mean total deviance = 0.772 
+mean residual deviance = 0.387 
+ 
+estimated cv deviance = 0.452 ; se = 0.017 
+ 
+training data correlation = 0.733 
+cv correlation =  0.66 ; se = 0.019 
+ 
+training data AUC score = 0.914 
+cv AUC score = 0.897 ; se = 0.008 
+ 
+elapsed time -  0.25 minutes 
 ```
+![Tree complexity gbm selection](https://raw.githubusercontent.com/gonzsanc/kschool_data_science_master_project/master/04_Twitter_Data_Science/img/gbm_number_trees_8complexity_003lr.png)
+
+The system selects a total of 7,100 trees. And the confusion matrix shows a positive accuracy of 84%, two points better than the previous one, looks like this:
+```
+     0   1
+  0 602  70
+  1  11  67
+```
+
+As it has been demonstrated, the _dismo_ package proves to be very helpful to help improving the testing results. The simplify method of this package is another way to improve performance by recommending feature reduction. It can be tested by executing the next sentence:
+
+´´´{r}
+variablesToDrop <- 5
+job_train.simplified <- gbm.simplify(job_train.tc5.lr003, n.drops = variablesToDrop)
+´´´
+
+Up to 5 variables would be dropped and the model retested for each in the previous case. Since it takes a long time to complete it is better to start with a few drops and increase them maybe exponentially in further steps. In previous executions the system suggested only two drops, but for this case it won't be executed because the improvement is not expected to be important.
