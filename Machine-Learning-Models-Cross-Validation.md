@@ -244,7 +244,7 @@ And the predictive power over the test set (not used to train the model) is quit
   0 601  71
   1  12  66
 ```
-Besides the factors considered relevant by the _GBM_ model are fewer than the ones starred by the ANOVA over the _glm_ algorithm. As an additional check that won't be covered in this exercise, a logarithmic transformation could be tried to uncover latent factos.
+Besides the factors considered relevant by the _GBM_ model are fewer than the ones starred by the ANOVA over the _glm_ algorithm. 
 
 ![GBM Relative Feature Influence graph](https://raw.githubusercontent.com/gonzsanc/kschool_data_science_master_project/master/04_Twitter_Data_Science/img/predict.gmb.relevant.factors.png)
 
