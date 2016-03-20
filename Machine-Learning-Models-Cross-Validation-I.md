@@ -428,4 +428,54 @@ The frequency analysis strategy leads to interesting results, more than eigth ov
 #1   9  60
 #Sparsity removal offers more balanced results.
 ```
-For this step, the rebalancing function is included again with some minor changes to make it more flexible.
+For this step, the rebalancing function is included again with some minor changes to make it more flexible. As per the results from the initial analysis, the previous _ANOVA_ term selection is replaced by the sparsity reduction functionality of the _tm_ package through the _Document Term Matrix_ class methods. The rebalancing factor is set to 0.01, meaning that the data won't be actually rebalanced.
+
+```{r}
+#REBALANCING
+#No rebalancing
+RebalancingFactor = 0.01 #ratio -> jobs/nojobs
+
+#Which messages for training are jobs offers and which are not.
+indexj1 <- which (jobs_raw_train$is_job_offer==1)
+indexj0 <- which (jobs_raw_train$is_job_offer==0)
+j1 <- jobs_raw_train[indexj1]
+
+#Number of rows to get:
+RowsToInclude <- min(nrow(jobs_raw_train),nrow(j1)/RebalancingFactor)
+set.seed(12345)
+if (RowsToInclude>=nrow(jobs_raw_train)){
+  j0 <- jobs_raw_train
+}else{
+  j0 <- jobs_raw_train[sample(indexj0, RowsToInclude)]
+}
+
+set.seed(12345)
+#Tweet and other Twitter objects collection:
+job_train.tfidf <- sample(rbind (j1,j0))
+
+#Explicitly: Not using those datasets anymore..
+rm(j0)
+rm(j1)
+
+#Document term  matrix
+#Now an additional DTM 
+job_train.tfidf.corpus  <- Corpus(VectorSource(job_train.tfidf$textProcessed))
+job_train.tfidf.dtm <- getTfidffromCorpus(job_train.tfidf.corpus)
+job_train.tfidf.dtm.df <- as.data.frame(as.matrix(job_train.tfidf.dtm))
+job_train.tfidf.dtm.df <- as.data.table(job_train.tfidf.dtm.df)
+job_train.tfidf.dtm.nonsparse  <- removeSparseTerms(job_train.tfidf.dtm,0.98)
+job_train.tfidf.dtm.nonsparse.dt <- as.data.table(as.data.frame(as.matrix(job_train.tfidf.dtm.nonsparse)))
+
+job_test.tfidf.corpus  <- Corpus(VectorSource(jobs_raw_test$textProcessed))
+job_test.tfidf.dtm <- getTfidffromCorpus(job_test.tfidf.corpus)
+job_test.tfidf.dtm.df <- as.data.frame(as.matrix(job_test.tfidf.dtm))
+job_test.tfidf.dtm.df <- as.data.table(job_test.tfidf.dtm.df)
+job_test.tfidf.dtm.df <- get.standard.record(colnames(job_train.tfidf.dtm.df),job_test.tfidf.dtm.df)
+job_test.tfidf.dtm.nonsparse.dt <- get.standard.record(colnames(job_train.tfidf.dtm.nonsparse.dt),job_test.tfidf.dtm.df)
+
+
+fit.lm <- lm(job_train.tfidf$is_job_offer ~ . ,data=job_train.tfidf.dtm.nonsparse.dt)
+p <- predict(fit.lm,job_test.tfidf.dtm.nonsparse.dt)
+table(ifelse(p>=0.5,1,0),jobs_raw_test$is_job_offer)
+
+```
