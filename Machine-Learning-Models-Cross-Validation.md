@@ -308,3 +308,30 @@ The values corresponding to the previous graph for features with positive relati
         gift 5.630789e-04
 ```
 
+### GBM Optimisation through factor reduction
+
+Running times are important and they are critical in many applications where deadlines are tight compared with the amount of time that each experiment takes. Another optimization tool provided by the _dismo_ package is the feature simplification. This method however is very costly but one finished, the method will suggest a number of variables to be removed without impacting significantly the model accuracy, saving time in future executions.
+
+However, we will start by removing variables that appeared to have a null contribution to the model variability during the _gradient boosting trees_ step process, obtaining a lighter data set at no accuracy cost at all since all the variables that have positive relative influence are retained within the data set:
+
+```{r}
+#Extraction of significative terms to the gbm cross-validation optimisation. 
+s <- summary(job_train.tc5.lr005)
+rownames(s) <- NULL
+#We only retain those variables that have a positive relative influence.
+s <- s[s$rel.inf>0,]
+fit.gbm.coefficients <- s
+s <- NULL
+
+job_train <- get.standard.record(
+  columnNames = fit.gbm.coefficients$var
+  ,job_train
+)
+
+job_test <- get.standard.record(
+  columnNames = fit.gbm.coefficients$var
+  ,job_test
+)
+
+job_train.f <- cbind(jobs_raw_train$is_job_offer,job_train)
+```
