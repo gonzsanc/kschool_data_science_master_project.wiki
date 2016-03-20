@@ -92,7 +92,7 @@ So, for now the current variable _job_train.f_ contains the aforementioned docum
 [113] "commerci"   "contact"    "food"       "math"       "graduat"    "feel"       "quit"
 ```
 
-## Gradient Boosting Trees Cross-Validation with bagging
+**Gradient Boosting Trees Cross-Validation with bagging:**
 
 The R _dismo_ package provides several methods to optimize the gradient boosting trees parameters and inputs to the model. The first analysis will consist on determining the optimal number of trees for the model. A recommended bagging coefficient of 0.5 is also included to allow smoothing, better classification and lowering the risk of overfitting. The learning rate is set to 0.005 to work with a range of several thousand trees. By way of an advance at the results, the number of trees didn't prove to be very relevant above the one-thousand mark for this specific issue. The following command executes the model optimisation process:
 
