@@ -392,4 +392,11 @@ As it has been demonstrated, the _dismo_ package proves to be very helpful to he
 variablesToDrop <- 5
 job_train.simplified <- gbm.simplify(job_train.tc5.lr003, n.drops = variablesToDrop)
 ```
-Up to 5 variables will be dropped and the model retested for each in the previous case. Since it takes a long time to complete it is better to start with a few drops and increase them maybe exponentially in further steps. In previous executions the system suggested only two drops, but for this case it won't be executed because the improvement is not expected to be important.
+Up to 5 variables will be dropped and the model retested for each in the previous case. Since it takes a long time to complete it is better to start with a few drops and increase them maybe exponentially in further steps. In previous executions the system suggested only two drops, but for this case it won't be executed because the improvement is not expected to be important. And then to train the model again with the variables selected by the _gmb.simplify_ method the next commands will do, being `gbm.x = job_train.simplified$pred.list[[1]] ` the key parameter:
+
+```{r}
+job_train.simplified.gbm <- gbm.step(
+  data=job_train.f, gbm.x = job_train.simplified$pred.list[[1]] , gbm.y = 1,
+  family = "bernoulli", tree.complexity = 8,
+  learning.rate = 0.003, bag.fraction = 0.5)
+```
