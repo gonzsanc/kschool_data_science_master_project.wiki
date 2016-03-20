@@ -336,15 +336,27 @@ job_test <- get.standard.record(
 job_train.f <- cbind(jobs_raw_train$is_job_offer,job_train)
 ```
 
-And now the _dismo_ package is put to work on finding features to be exluded. The total number of variables is 119, and the relative influence histogram shows at least that 40 of them have a contribution higher than 1e-2. For this reason the process is configured so that it tests it by dropping from 1 to up to 80 features. This process takes so long, so it's time for a coffe and to continue working on another machine or opening another RStudio instance. And as a preventive action the optimization is started with only 5 drops configured, and it will be increased exponentially in case more drops are required.
-
+And the model is redone with the reduced columns, adding a bit more trees to it to compare if any notable improvement is achieved:
 ```{r}
-> variablesToDrop <- 5
-> job_train.simplified.52 <- gbm.simplify(job_train.tc5.lr005, n.drops = variablesToDrop)
+#Redoing the model
+>job_train.tc5.lr005 <- gbm.step(
+>  data=job_train.f, gbm.x = 2:ncol(job_train.f), gbm.y = 1,
+>  family = "bernoulli", tree.complexity = 5,
+>  learning.rate = 0.001, bag.fraction = 0.5)
+ 
+ GBM STEP - version 2.9 
+ 
+Performing cross-validation optimisation of a boosted regression tree model 
+for jobs_raw_train$is_job_offer and using a family of bernoulli 
+Using 2250 observations and 53 predictors 
+creating 10 initial models of 50 trees 
 
-gbm.simplify - version 2.9 
-simplifying gbm.step model for jobs_raw_train$is_job_offer with 119 predictors and 2250 observations 
-original deviance = 0.4487(0.0176)
-a fixed number of 5 drops will be tested
-creating initial models...
+ folds are stratified by prevalence 
+total mean deviance =  0.7719 
+tolerance is fixed at  8e-04 
+ntrees resid. dev. 
+50    0.7506 
+now adding trees... 
+...
+...
 ```
