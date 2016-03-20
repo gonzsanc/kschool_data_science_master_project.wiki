@@ -109,7 +109,7 @@ Before refining let's take a look at the **ensemble** models with one really str
 
 ![Simple Decision Tree Twitter](https://raw.githubusercontent.com/gonzsanc/kschool_data_science_master_project/master/04_Twitter_Data_Science/img/simple_decision_tree.png)
 
-## Bonus: Naive Bayes Classificator
+## Naive Bayes Classificator
 
 When dimensionality is a concern and accuracy requierements are permissive, the _Naive Bayes Classificator_ is a good choice to build a probabilistic model to classify data. The next table corresponds to the confusion matrix of the Naive Bayes Classificator on the jobs data.
 
