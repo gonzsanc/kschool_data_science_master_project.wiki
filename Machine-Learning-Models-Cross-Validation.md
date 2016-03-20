@@ -248,3 +248,63 @@ Besides the factors considered relevant by the _GBM_ model are fewer than the on
 
 ![GBM Relative Feature Influence graph](https://raw.githubusercontent.com/gonzsanc/kschool_data_science_master_project/master/04_Twitter_Data_Science/img/predict.gmb.relevant.factors.png)
 
+The values corresponding to the previous graph for features with positive relative influence reads as follows:
+
+```
+> summary(job_train.tc5.lr005)
+        var      rel.inf
+         job 2.798878e+01
+       appli 8.651616e+00
+     recruit 6.819506e+00
+        hire 6.687464e+00
+       engin 6.250508e+00
+        sale 4.826105e+00
+       manag 4.502265e+00
+     develop 4.086755e+00
+      assist 3.221874e+00
+       alert 3.066415e+00
+    opportun 2.492939e+00
+      design 2.046354e+00
+        open 1.763908e+00
+      latest 1.721447e+00
+        join 1.601509e+00
+        full 1.470635e+00
+   jobsearch 1.383173e+00
+     analyst 1.166508e+00
+        bank 1.005532e+00
+       check 9.668518e-01
+      execut 9.347576e-01
+     account 9.190886e-01
+        work 9.122087e-01
+      custom 9.077618e-01
+       locat 4.952171e-01
+  specialist 4.835566e-01
+       onlin 4.357486e-01
+      london 4.244282e-01
+       power 3.272297e-01
+     compani 3.123811e-01
+    freelanc 3.025419e-01
+         big 2.351623e-01
+       posit 2.017356e-01
+     product 1.720707e-01
+      friend 1.423758e-01
+      better 1.390083e-01
+        call 1.383373e-01
+         don 1.151938e-01
+      regist 9.134123e-02
+       staff 7.369652e-02
+        feel 7.041889e-02
+      salari 6.893690e-02
+      websit 6.598764e-02
+      career 6.108866e-02
+      doctor 5.865416e-02
+         day 5.852413e-02
+       click 5.285061e-02
+     contact 3.937915e-02
+     problem 1.746956e-02
+        hard 1.195953e-02
+      applic 6.722288e-03
+      justic 3.463399e-03
+        gift 5.630789e-04
+```
+
