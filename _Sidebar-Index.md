@@ -18,3 +18,4 @@
   3. [Dimensionality Reduction - Part I](https://github.com/gonzsanc/kschool_data_science_master_project/wiki/Variable-Reduction---Part-I)
   4. [Sample Data Improvements](https://github.com/gonzsanc/kschool_data_science_master_project/wiki/Sample-Data-Improvements)
   5. [Dimensionality Reduction - Part II](https://github.com/gonzsanc/kschool_data_science_master_project/wiki/Dimensionality-Reduction---Part-II)
+  6. [Machine Learning Models Cross-Validation](https://github.com/gonzsanc/kschool_data_science_master_project/wiki/Machine-Learning-Model-Cross-Validation)
