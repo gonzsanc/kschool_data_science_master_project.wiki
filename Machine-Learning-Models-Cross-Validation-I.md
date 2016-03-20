@@ -482,3 +482,6 @@ table(ifelse(p>=0.5,1,0),jobs_raw_test$is_job_offer)
 ```
 
 With the new TF-IDF objects, the dimensionality reduction needs to be done before the document term matrix is created. As foresaid, the sample rebalancing did not offer a good approach, while sparsity reduction prior to calculate the terms TF-IDF scores lead to much better preliminary _lm_ predictions. For that reason the predictive potential of the data prepared in this manner is the next step the project will examine.
+
+The source code for this section is here:
+https://github.com/gonzsanc/kschool_data_science_master_project/blob/master/04_Twitter_Data_Science/Twitter_006_004_Model_Optimization_I.R
