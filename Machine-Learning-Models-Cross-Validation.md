@@ -69,7 +69,7 @@ The _job_train_ and _job_test_ objects are document term matrices converted into
 
 Even if the linear regression model used to chase the data variability is too basic, the results are sufficient and not hit by chance. The confusion matrix generated has an accuracy of over 90% and 65% for non job-related and job-related messages, with an overall multiple R-squared of 67% and p-value lower than 2.2e-16. That's why it is used as quick method to discard irrelevant features from the model. The thresold is set to variable p-value lower than the 0.05 standard `fit.lm.coefficients <- fit.lm.coefficients [fit.lm.coefficients$pvalue <= 0.05,]`, but it could be increased or decreased at will, getting other suitable configurations. 
 
-So, for now the current variable _job_train.f_ contains the aforementioned document term matrix set plus an additional column that indicates whether the document is a job vacancy tweet or not. The level 1 corresponds to job offers and the level 0 to other message types. The only data reduction is coming from the _ANOVA_ analysis results consisting on the massive term removal from the _DTM_ dataframe that has left the next terms while omitting the rest:
+So, for now the current variable _job_train.f_ contains the aforementioned document term matrix object plus an additional column that indicates whether the document is a job vacancy tweet or not. The level 1 corresponds to job offers and the level 0 to other message types. The only data reduction is coming from the _ANOVA_ analysis results consisting on the massive term removal from the _DTM_ dataframe that has left the next terms while omitting the rest:
 
 ```{r}
 > fit.lm.coefficients$terms
@@ -90,4 +90,145 @@ So, for now the current variable _job_train.f_ contains the aforementioned docum
  [99] "polg"       "financi"    "lose"       "call"       "better"     "refund"     "pls"       
 [106] "day"        "economist"  "trust"      "cover"      "junior"     "justic"     "websit"    
 [113] "commerci"   "contact"    "food"       "math"       "graduat"    "feel"       "quit"
+```
+
+## Gradient Boosting Trees Cross-Validation with bagging
+
+The R _dismo_ package provides several methods to optimize the gradient boosting trees parameters and inputs to the model. The first analysis will consist on determining the optimal number of trees for the model. A recommended bagging coefficient of 0.5 is also included to allow better classification and lowering the risk of overfitting. The learning rate is set to 0.005 to work with a range of several thousand trees. By way of an advance at the results, the number of trees didn't prove to be very relevant above the one-thousand mark for this specific issue. The following command executes the model optimisation process:
+
+```{r}
+job_train.tc5.lr005 <- gbm.step(
+  data=job_train.f, gbm.x = 2:ncol(job_train.f), gbm.y = 1,
+  family = "bernoulli", tree.complexity = 5,
+  learning.rate = 0.005, bag.fraction = 0.5)
+```
+
+It takes over 10 minutes to complete and the model chooses 5600 trees as the optimal configuration. It must be said that there is always a certain degree of randomness and the number of trees may be different in subsequent executions with slightly accuracy differences that are in general terms irrelevant, reason why the gradient approximation is used on the other hand. The output produced by the gmb.step method is as follows:
+
+```
+ GBM STEP - version 2.9 
+ 
+Performing cross-validation optimisation of a boosted regression tree model 
+for jobs_raw_train$is_job_offer and using a family of bernoulli 
+Using 2250 observations and 119 predictors 
+creating 10 initial models of 50 trees 
+
+ folds are stratified by prevalence 
+total mean deviance =  0.7719 
+tolerance is fixed at  8e-04 
+ntrees resid. dev. 
+50    0.6888 
+now adding trees... 
+100   0.6423 
+150   0.6098 
+200   0.5843 
+250   0.5647 
+300   0.5493 
+350   0.5368 
+400   0.5269 
+450   0.5182 
+500   0.5114 
+550   0.5054 
+600   0.5005 
+650   0.496 
+700   0.4923 
+750   0.4894 
+800   0.4867 
+850   0.4844 
+900   0.4821 
+950   0.4801 
+1000   0.4783 
+1050   0.4767 
+1100   0.4752 
+1150   0.4739 
+1200   0.4728 
+1250   0.4717 
+1300   0.4709 
+1350   0.4697 
+1400   0.4688 
+1450   0.4679 
+1500   0.4671 
+1550   0.4663 
+1600   0.466 
+1650   0.4654 
+1700   0.4648 
+1750   0.4644 
+1800   0.4638 
+1850   0.4634 
+1900   0.4629 
+1950   0.4622 
+2000   0.4619 
+2050   0.4614 
+2100   0.461 
+2150   0.4607 
+2200   0.4602 
+2250   0.4598 
+2300   0.4593 
+2350   0.459 
+2400   0.4587 
+2450   0.4581 
+2500   0.4579 
+2550   0.4576 
+2600   0.4575 
+2650   0.457 
+2700   0.4566 
+2750   0.4565 
+2800   0.4564 
+2850   0.4561 
+2900   0.4558 
+2950   0.4556 
+3000   0.4554 
+3050   0.4552 
+3100   0.4549 
+3150   0.4548 
+3200   0.4546 
+3250   0.4545 
+3300   0.4542 
+3350   0.454 
+3400   0.4537 
+3450   0.4535 
+3500   0.4535 
+3550   0.4534 
+3600   0.4531 
+3650   0.4527 
+3700   0.4525 
+3750   0.4524 
+3800   0.4525 
+3850   0.4522 
+3900   0.4522 
+3950   0.452 
+4000   0.4519 
+4050   0.4519 
+4100   0.4519 
+4150   0.4517 
+4200   0.4517 
+4250   0.4515 
+4300   0.4513 
+4350   0.4511 
+4400   0.4509 
+4450   0.4508 
+4500   0.451 
+4550   0.4507 
+4600   0.4505 
+4650   0.4504 
+4700   0.4504 
+4750   0.4502 
+4800   0.4501 
+4850   0.4499 
+4900   0.4499 
+4950   0.4498 
+5000   0.4496 
+5050   0.4496 
+5100   0.4496 
+5150   0.4494 
+5200   0.4492 
+5250   0.4493 
+5300   0.4492 
+5350   0.4492 
+5400   0.4493 
+5450   0.4491 
+5500   0.449 
+5550   0.4489 
+5600   0.4487 
+fitting final gbm model with a fixed number of 5600 trees for jobs_raw_train$is_job_offer
 ```
