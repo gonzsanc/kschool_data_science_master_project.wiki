@@ -94,7 +94,7 @@ So, for now the current variable _job_train.f_ contains the aforementioned docum
 
 ## Gradient Boosting Trees Cross-Validation with bagging
 
-The R _dismo_ package provides several methods to optimize the gradient boosting trees parameters and inputs to the model. The first analysis will consist on determining the optimal number of trees for the model. A recommended bagging coefficient of 0.5 is also included to allow better classification and lowering the risk of overfitting. The learning rate is set to 0.005 to work with a range of several thousand trees. By way of an advance at the results, the number of trees didn't prove to be very relevant above the one-thousand mark for this specific issue. The following command executes the model optimisation process:
+The R _dismo_ package provides several methods to optimize the gradient boosting trees parameters and inputs to the model. The first analysis will consist on determining the optimal number of trees for the model. A recommended bagging coefficient of 0.5 is also included to allow smoothing, better classification and lowering the risk of overfitting. The learning rate is set to 0.005 to work with a range of several thousand trees. By way of an advance at the results, the number of trees didn't prove to be very relevant above the one-thousand mark for this specific issue. The following command executes the model optimisation process:
 
 ```{r}
 job_train.tc5.lr005 <- gbm.step(
@@ -104,6 +104,8 @@ job_train.tc5.lr005 <- gbm.step(
 ```
 
 It takes over 10 minutes to complete and the model chooses 5600 trees as the optimal configuration. It must be said that there is always a certain degree of randomness and the number of trees may be different in subsequent executions with slightly accuracy differences that are in general terms irrelevant, reason why the gradient approximation is used on the other hand. The output produced by the gmb.step method is as follows:
+
+![Gradient Boosting Tree Step Optimization with Bootstrapping](https://raw.githubusercontent.com/gonzsanc/kschool_data_science_master_project/master/04_Twitter_Data_Science/img/gbm.step_term_freq.png)
 
 ```
  GBM STEP - version 2.9 
