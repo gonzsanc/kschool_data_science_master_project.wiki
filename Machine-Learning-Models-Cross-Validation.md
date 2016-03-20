@@ -248,7 +248,7 @@ Besides the factors considered relevant by the _GBM_ model are fewer than the on
 
 ![GBM Relative Feature Influence graph](https://raw.githubusercontent.com/gonzsanc/kschool_data_science_master_project/master/04_Twitter_Data_Science/img/predict.gmb.relevant.factors.png)
 
-The values corresponding to the previous graph for features with positive relative influence reads as follows:
+The values corresponding to the previous graph for features with positive relative influence reads as the following histogram shows:
 
 ```
 > summary(job_train.tc5.lr005)
