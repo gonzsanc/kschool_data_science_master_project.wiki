@@ -7,3 +7,55 @@ Until this moment the principal feature selected has always been term frequency 
 Searching for _gradient boosting_ model optimisation techinques the paper by _Jane Elith and John Leathwick_ on _Boosted Regression Trees for ecological modeling_ (January 9, 2016) seemed quite interesting and it has been followed to tweak the current model. The paper is on this URL: [https://cran.r-project.org/web/packages/dismo/vignettes/brt.pdf](https://cran.r-project.org/web/packages/dismo/vignettes/brt.pdf) and the source code (interesting in particular to get the training graphs) is here too: [https://github.com/cran/dismo/tree/master/R](https://github.com/cran/dismo/tree/master/R).
 
 The other two main inspirational sources have been the book [92 Applied Predictive Modelling Techniques in R](http://www.goodreads.com/book/show/27739331-92-applied-predictive-modeling-techniques-in-r) and the advices on language analytics in relation to this issue by Carlos Gil Bellosta from [DATANALITYCS](http://www.datanalytics.com/) some weeks ago on TF-IDF analysis.
+
+**Loading prerequisites:**
+
+Basically, the processed messages are loaded and then the single terms naively analyzed for statistical significance on topic calssification using a linear model. The _document term matrix_ is reduced and limited to only those terms that collaborate on the model variance, same as in the previous sections. The standard record approach is maintained so that the exact match between the columns of the training and test sets is kept. For term frequency analysis the following dimensionality reduction method has shown itself to be better than other reduction processes such as PCA or sparsity reduction.
+
+```{r}
+#Libraries
+require(data.table)
+require(tm)
+require(dismo)
+require(gbm)
+
+#Data (from Microsoft Onedrive - see prerequisites section)
+load ("./TwitterData/003_iii_rda/sample.jobs.messages.processed.rda")
+
+#[...]
+
+#Data preparation ... (see github Code section)...
+#Here a lof of code has been omitted to improve clarity.
+
+#[...]
+
+#ANOVA analysis to reduce dimensionality through coefficients matrix.
+fit.lm <- lm(jobs_raw_train$is_job_offer ~ . ,data=job_train)
+p <- predict(fit.lm,job_test)
+#table(ifelse(p>=0.5,1,0),jobs_raw_test$is_job_offer)
+s <- anova(fit.lm)
+
+#Gets significant columns
+fit.lm.coefficients <- as.data.frame(s)
+colnames(fit.lm.coefficients) <- c("df","sumsq","meansq","fvalue","pvalue")
+fit.lm.coefficients$terms <- rownames(s)
+fit.lm.coefficients <-   fit.lm.coefficients[rownames(fit.lm.coefficients)!="Residuals",] 
+rownames (fit.lm.coefficients) <- NULL
+fit.lm.coefficients <- as.data.table(fit.lm.coefficients)
+sum.coef <- sum(fit.lm.coefficients$sumsq)
+
+#Leaving only statistically significant coefficients and calculating acumulative variability.
+fit.lm.coefficients <- fit.lm.coefficients[fit.lm.coefficients$pvalue<=0.05,]
+fit.lm.coefficients <- fit.lm.coefficients[order(-fit.lm.coefficients$sumsq)]
+fit.lm.coefficients$sumsqRel <- fit.lm.coefficients$sumsq/sum.coef
+fit.lm.coefficients$sumsqRelacum <- cumsum(fit.lm.coefficients$sumsqRel) 
+
+#Adjusting job_train to the definition
+job_train <- get.standard.record(fit.lm.coefficients$terms,job_train)
+#Test set must have the same columns as the training set.
+job_test <- get.standard.record(dataFrame = job_test,columnNames = colnames(job_train))
+
+job_train.f <- cbind(jobs_raw_train$is_job_offer,job_train)
+```
+
+The job_train and job_test objects are document term matrices converted into data.frame objects with identical column structure (the columns are filled with zeros when missing in the original data set). Those data sets will be used to train and test the _gradient boosting machine__, continuing with the model refinement as left in the previous section.
