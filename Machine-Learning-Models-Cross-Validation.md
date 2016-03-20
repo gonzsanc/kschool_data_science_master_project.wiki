@@ -92,7 +92,7 @@ So, for now the current variable _job_train.f_ contains the aforementioned docum
 [113] "commerci"   "contact"    "food"       "math"       "graduat"    "feel"       "quit"
 ```
 
-**Gradient Boosting Trees Cross-Validation with bagging:**
+### Gradient Boosting Trees Cross-Validation with bagging:
 
 The R _dismo_ package provides several methods to optimize the gradient boosting trees parameters and inputs to the model. The first analysis will consist on determining the optimal number of trees for the model. A recommended bagging coefficient of 0.5 is also included to allow smoothing, better classification and lowering the risk of overfitting. The learning rate is set to 0.005 to work with a range of several thousand trees. By way of an advance at the results, the number of trees didn't prove to be very relevant above the one-thousand mark for this specific issue. The following command executes the model optimisation process:
 
@@ -234,3 +234,17 @@ now adding trees...
 5600   0.4487 
 fitting final gbm model with a fixed number of 5600 trees for jobs_raw_train$is_job_offer
 ```
+
+And the predictive power over the test set (not used to train the model) is quite promising, throwing an accuracy of 82% to classify correctly job offers and of 88% to correctly classify messages not related to job position openings.
+
+```{r}
+> preds <- predict.gbm(job_train.tc5.lr005, job_test.f,n.trees=5600, type="response")
+> table(ifelse(preds>0.5,1,0),jobs_raw_test$is_job_offer )
+      0   1
+  0 601  71
+  1  12  66
+```
+Besides the factors considered relevant by the _GBM_ model are fewer than the ones starred by the ANOVA over the _glm_ algorithm. As an additional check that won't be covered in this exercise, a logarithmic transformation could be tried to uncover latent factos.
+
+![GBM Relative Feature Influence graph](https://raw.githubusercontent.com/gonzsanc/kschool_data_science_master_project/master/04_Twitter_Data_Science/img/predict.gmb.relevant.factors.png)
+
