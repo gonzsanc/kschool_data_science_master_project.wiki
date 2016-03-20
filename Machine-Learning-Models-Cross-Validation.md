@@ -67,4 +67,27 @@ job_train.f <- cbind(jobs_raw_train$is_job_offer,job_train)
 
 The _job_train_ and _job_test_ objects are document term matrices converted into data.frame objects with identical column structure (the columns are filled with zeros when missing in the original data set). Those data sets will be used to train and test the _gradient boosting machine_, continuing with the model refinement as left in the previous section.
 
-Even if the linear regression model used to chase the data variability is too basic, the results are sufficient and not random. The confusion matrix generated has an accuracy of over 90% and 65% for non job-related and job-related messages.
+Even if the linear regression model used to chase the data variability is too basic, the results are sufficient and not hit by chance. The confusion matrix generated has an accuracy of over 90% and 65% for non job-related and job-related messages, with an overall multiple R-squared of 67% and p-value lower than 2.2e-16. That's why it is used as quick method to discard irrelevant features from the model. The thresold is set to variable p-value lower than the 0.05 standard, but it could be increased or decreased at will, getting other suitable configurations.
+
+So, for now the current variable _job_train.f_ contains the aforementioned document term matrix set plus an additional column that indicates whether the document is a job vacancy tweet or not. The level 1 corresponds to job offers and the level 0 to other message types. The only data reduction is coming from the _ANOVA_ analysis results consisting on the massive term removal from the _DTM_ dataframe that has left the next terms while omitting the rest:
+
+```{r}
+> fit.lm.coefficients$terms
+  [1] "appli"      "alert"      "job"        "administr"  "recruit"    "develop"    "advisor"   
+  [8] "assist"     "engin"      "area"       "exp"        "locat"      "center"     "freelanc"  
+ [15] "opportun"   "vacanc"     "custom"     "latest"     "hire"       "cdl"        "execut"    
+ [22] "manag"      "central"    "analyst"    "skill"      "jobsearch"  "agent"      "corpor"    
+ [29] "cashier"    "consult"    "design"     "full"       "account"    "view"       "repres"    
+ [36] "descript"   "need"       "hospit"     "technician" "fit"        "manufactur" "posit"     
+ [43] "bank"       "join"       "gift"       "right"      "partner"    "unit"       "compani"   
+ [50] "dalla"      "product"    "properti"   "associ"     "want"       "costum"     "staff"     
+ [57] "architect"  "west"       "civil"      "specialist" "direct"     "healthcar"  "steve"     
+ [64] "applic"     "limit"      "target"     "english"    "district"   "thought"    "open"      
+ [71] "technic"    "employ"     "power"      "weekend"    "york"       "miss"       "medic"     
+ [78] "uae"        "work"       "sale"       "salari"     "nigeria"    "secur"      "friend"    
+ [85] "london"     "doctor"     "regist"     "don"        "career"     "problem"    "hard"      
+ [92] "big"        "click"      "onlin"      "trump"      "check"      "tech"       "base"      
+ [99] "polg"       "financi"    "lose"       "call"       "better"     "refund"     "pls"       
+[106] "day"        "economist"  "trust"      "cover"      "junior"     "justic"     "websit"    
+[113] "commerci"   "contact"    "food"       "math"       "graduat"    "feel"       "quit"
+```
