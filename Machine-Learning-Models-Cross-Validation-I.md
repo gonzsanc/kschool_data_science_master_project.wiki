@@ -400,3 +400,32 @@ job_train.simplified.gbm <- gbm.step(
   family = "bernoulli", tree.complexity = 8,
   learning.rate = 0.003, bag.fraction = 0.5)
 ```
+
+## Term Frequency – Inverse Document Frequency Approach
+The frequency analysis strategy leads to interesting results, more than eigth over each ten outputs are correctly classified. Such accuracy would be surely good enough for the purposes of this amateur exercise. By the way, TF-IDF is a more advanced approach for natural language analysis, and its main difference is that the scores given to each term are relative instead of absolute frequencies. Being relative the preparation analysis shown that even if the data set balance was not influencing the results, the term sparsity and the term complexity had a strong impact on the document term matrices generated using TF-IDF. The list below shows the rebalancing ratio and the corresponding confusion matrix of the preliminary tests:
+
+```
+#0.6
+#0   1
+#0 539  37
+#1  74 100
+
+#1
+#0   1
+#0 519  26
+#1  94 111
+
+#0.01 / remo sparse 0.99
+#0   1
+#0 594  58
+#1  19  79
+#0.2405063
+#Unbalanced data still provides better results.
+
+#0.01 / remo sparse 0.98
+#0   1
+#0 604  77
+#1   9  60
+#Sparsity removal offers more balanced results.
+```
+For this step, the rebalancing function is included again with some minor changes to make it more flexible.
