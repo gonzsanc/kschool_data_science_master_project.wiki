@@ -386,11 +386,10 @@ The system selects a total of 7,100 trees. And the confusion matrix shows a posi
   1  11  67
 ```
 
-As it has been demonstrated, the _dismo_ package proves to be very helpful to help improving the testing results. The simplify method of this package is another way to improve performance by recommending feature reduction. It can be tested by executing the next sentence:
+As it has been demonstrated, the _dismo_ package proves to be very helpful to help improving the testing results. The simplify method of this package is another way to improve performance by recommending feature reduction. It can be tested by executing the next sentences:
 
-´´´{r}
+```{r}
 variablesToDrop <- 5
 job_train.simplified <- gbm.simplify(job_train.tc5.lr003, n.drops = variablesToDrop)
-´´´
-
-Up to 5 variables would be dropped and the model retested for each in the previous case. Since it takes a long time to complete it is better to start with a few drops and increase them maybe exponentially in further steps. In previous executions the system suggested only two drops, but for this case it won't be executed because the improvement is not expected to be important.
+```
+Up to 5 variables will be dropped and the model retested for each in the previous case. Since it takes a long time to complete it is better to start with a few drops and increase them maybe exponentially in further steps. In previous executions the system suggested only two drops, but for this case it won't be executed because the improvement is not expected to be important.
