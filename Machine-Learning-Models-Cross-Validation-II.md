@@ -59,3 +59,33 @@ The results above are not quite different from the basic conditional inference t
 
 Full size image: [here](https://raw.githubusercontent.com/gonzsanc/kschool_data_science_master_project/master/04_Twitter_Data_Science/img/ctree_jobs.png)
 
+### Evolutionary Learning Trees
+While the common classification trees focus on local forward stepwise inference, evolutionary classification and regression trees algorithms work on more nodes than the next one, offering global inference features such as linear regression models, and even more interesting because the tree predictions may not be linear if required.
+
+The R package _evtree_ provides a set of methods to produce both classification and regression trees. The next example shows the results of a tree model that obviously has a quite higher prediction power (71% of true positives). The drawdown of evolutionary trees is the processing and time requirements which are high, in contrast with the almost instant response of regular conditional trees.
+
+```{r}
+#https://cran.r-project.org/web/packages/evtree/vignettes/evtree.pdf
+install.packages("evtree")
+library(evtree)
+
+#Model parameters definition (increased default maxdepth and ntrees).
+evtc <- evtree.control (minbucket = 7L, minsplit = 20L, maxdepth = 5,
+                        niterations = 10000L, ntrees = 1000L, alpha = 1)
+fit.evtree <- evtree (is_job_offer ~., data = job_train.tfidf.dtm.nonsparse.dt.f,
+                control =evtc )
+
+#This process takes over 10 minutes to complete...
+save(fit.evtree,file="fit.evtree.rda")
+pred <- predict(fit.evtree,job_test.tfidf.dtm.nonsparse.dt)
+table(ifelse(p>=0.5,1,0),jobs_raw_test$is_job_offer)
+#    0   1
+#0 599  88
+#1  14  49
+plot(fit.evtree)
+´´´
+
+The graph generated is like follows:
+[https://raw.githubusercontent.com/gonzsanc/kschool_data_science_master_project/master/04_Twitter_Data_Science/img/evtree_graph.png](Evolutionary tree graph)
+
+After testing three different conditional tree paradigms, only one of them seems to provide an useful resource to this project, even if the processing power required is higher than other models, and the current parameters must be still optimized to attain an accuracy similar to the preceden gradient boosting models. The research will continue with other type of algorithms.
