@@ -40,7 +40,7 @@ And the decision tree returns the following output distinguishing between 1 and 
 0) 1.94-0.63appli-0.15design+2.6doctor+0.25don-0.02driver-0.39engin+0.39good+0.09great-0.31hire-0.86job-0.31manag+0.17offic-0.34sale+0.38student+0.07teacher-0.02time+0.21today+0.26will+0.51work>=0 --> 0
 ```
 The confusion matrix shows a low hit ratio with more false positives than true ones. This model is not suitable for the problem of classifying job offer tweets:
-```
+```{r}
 pred <-predict (fit.oblique.tree , newdata = job_test.tfidf.dtm.nonsparse.dt.f,type ="class")
 table(job_test.tfidf.dtm.nonsparse.dt.f$is_job_offer,pred , dnn =c("Observed Class","Predicted Class" ))
 
