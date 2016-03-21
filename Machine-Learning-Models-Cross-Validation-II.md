@@ -78,10 +78,10 @@ fit.evtree <- evtree (is_job_offer ~., data = job_train.tfidf.dtm.nonsparse.dt.f
 #This process takes over 10 minutes to complete...
 save(fit.evtree,file="fit.evtree.rda")
 pred <- predict(fit.evtree,job_test.tfidf.dtm.nonsparse.dt)
-table(ifelse(p>=0.5,1,0),jobs_raw_test$is_job_offer)
-#    0   1
-#0 599  88
-#1  14  49
+table(ifelse(pred>=0.5,1,0),jobs_raw_test$is_job_offer)
+#0   1
+#0 598  79
+#1  15  58
 plot(fit.evtree)
 ```
 
@@ -90,3 +90,6 @@ The graph generated is like follows:
 ![Evolutionary tree graph](https://raw.githubusercontent.com/gonzsanc/kschool_data_science_master_project/master/04_Twitter_Data_Science/img/evtree_graph.png)
 
 After testing three different conditional tree paradigms, only one of them seems to provide an useful resource to this project, even if the processing power required is higher than other models, and the current parameters must be still optimized to attain an accuracy similar to the preceden gradient boosting models. The research will continue with other type of algorithms.
+
+## Support Vector Machines
+
