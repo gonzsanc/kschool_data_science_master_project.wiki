@@ -57,5 +57,5 @@ The results above are not quite different from the basic conditional inference t
 
 ![Conditional Inference Tree](https://raw.githubusercontent.com/gonzsanc/kschool_data_science_master_project/master/04_Twitter_Data_Science/img/ctree_jobs.png)
 
-Full size: [here](https://raw.githubusercontent.com/gonzsanc/kschool_data_science_master_project/master/04_Twitter_Data_Science/img/ctree_jobs.png)
+Full size image: [here](https://raw.githubusercontent.com/gonzsanc/kschool_data_science_master_project/master/04_Twitter_Data_Science/img/ctree_jobs.png)
 
