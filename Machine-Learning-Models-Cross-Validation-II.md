@@ -83,7 +83,7 @@ table(ifelse(p>=0.5,1,0),jobs_raw_test$is_job_offer)
 #0 599  88
 #1  14  49
 plot(fit.evtree)
-´´´
+```
 
 The graph generated is like follows:
 [https://raw.githubusercontent.com/gonzsanc/kschool_data_science_master_project/master/04_Twitter_Data_Science/img/evtree_graph.png](Evolutionary tree graph)
