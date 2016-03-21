@@ -21,3 +21,32 @@ At the end of the chapter, the TF-IDF (term frequency - inverse document frequen
 100 -0.9047619    0.999 493 120  74 63
 ```
 The sparsity coefficient chosen is 0.98, that even if the TP hit ratio is a bit lower than the 0.970 one, the TP absolute number is higher than it by over 35%.
+
+## Classification with Oblique Classification Tree
+An alternative to traditional decision tress are oblique classification trees which partitions are not necessarily binary, but oblique to the axis instead.
+
+```{r}
+library(oblique.tree)
+N=nrow(job_train.tfidf)
+fit.oblique.tree <-oblique.tree ( as.factor(is_job_offer) ~., data = job_train.tfidf.dtm.nonsparse.dt.f
+                                ,oblique.splits = "only",
+                                control = tree.control (nobs =N ,mincut =60) , 
+                                split.impurity ="deviance")
+```
+
+And the decision tree returns the following output distinguishing between 1 and 0:
+```  
+1) 1.94-0.63appli-0.15design+2.6doctor+0.25don-0.02driver-0.39engin+0.39good+0.09great-0.31hire-0.86job-  0.31manag+0.17offic-0.34sale+0.38student+0.07teacher-0.02time+0.21today+0.26will+0.51work<0 --> 1 
+0) 1.94-0.63appli-0.15design+2.6doctor+0.25don-0.02driver-0.39engin+0.39good+0.09great-0.31hire-0.86job-0.31manag+0.17offic-0.34sale+0.38student+0.07teacher-0.02time+0.21today+0.26will+0.51work>=0 --> 0
+```
+The confusion matrix shows a low hit ratio with more false positives than true ones. This model is not suitable for the problem of classifying job offer tweets:
+```
+pred <-predict (fit.oblique.tree , newdata = job_test.tfidf.dtm.nonsparse.dt.f,type ="class")
+table(job_test.tfidf.dtm.nonsparse.dt.f$is_job_offer,pred , dnn =c("Observed Class","Predicted Class" ))
+
+#The classification tree is not influenced by the sparsity.
+#               Predicted Class
+#Observed Class   0   1
+#             0 597  16
+#             1  76  61
+```
