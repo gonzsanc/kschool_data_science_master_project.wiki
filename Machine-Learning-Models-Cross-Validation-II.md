@@ -129,4 +129,4 @@ summary(fit.svm)
 #  0 1
 ```
 
-This model predicts almost 78% of the variability, being also a good candidate.
+This model predicts TP by 78%, being also a good candidate among the current Machine Learning methods tried so far.
