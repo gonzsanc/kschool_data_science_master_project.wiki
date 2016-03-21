@@ -22,7 +22,9 @@ At the end of the chapter, the TF-IDF (term frequency - inverse document frequen
 ```
 The sparsity coefficient chosen is 0.98, that even if the TP hit ratio is a bit lower than the 0.970 one, the TP absolute number is higher than it by over 35%.
 
-## Classification with Oblique Classification Tree
+## Decision Trees
+
+### Classification with Oblique Classification Tree
 An alternative to traditional decision tress are oblique classification trees which partitions are not necessarily binary, but oblique to the axis instead.
 
 ```{r}
@@ -50,4 +52,10 @@ table(job_test.tfidf.dtm.nonsparse.dt.f$is_job_offer,pred , dnn =c("Observed Cla
 #             0 597  16
 #             1  76  61
 ```
-This chapter is in progress...
+
+The results above are not quite different from the basic conditional inference trees (that will be omitted by its similarity), and a different approach is found desiderable to reach higher accuracy levels. The graph below shows the results coming from a regular conditional inference tree.
+
+![Conditional Inference Tree](https://raw.githubusercontent.com/gonzsanc/kschool_data_science_master_project/master/04_Twitter_Data_Science/img/ctree_jobs.png)
+
+Full size: [here](https://raw.githubusercontent.com/gonzsanc/kschool_data_science_master_project/master/04_Twitter_Data_Science/img/ctree_jobs.png)
+
