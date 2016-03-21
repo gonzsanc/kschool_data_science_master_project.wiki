@@ -62,7 +62,7 @@ Full size image: [here](https://raw.githubusercontent.com/gonzsanc/kschool_data_
 ### Evolutionary Learning Trees
 While the common classification trees focus on local forward stepwise inference, evolutionary classification and regression trees algorithms work on more nodes than the next one, offering global inference features such as linear regression models, and even more interesting because the tree predictions may not be linear if required.
 
-The R package _evtree_ provides a set of methods to produce both classification and regression trees. The next example shows the results of a tree model that obviously has a quite higher prediction power (74% of true positives). The drawdown of evolutionary trees is the processing and time requirements which are high, in contrast with the almost instant response of regular conditional trees.
+The R package _evtree_ provides a set of methods to produce both classification and regression trees. The next example shows the results of a tree model that obviously has a quite higher prediction power (71% of true positives). The drawdown of evolutionary trees is the processing and time requirements which are high, in contrast with the almost instant response of regular conditional trees.
 
 ```{r}
 #https://cran.r-project.org/web/packages/evtree/vignettes/evtree.pdf
