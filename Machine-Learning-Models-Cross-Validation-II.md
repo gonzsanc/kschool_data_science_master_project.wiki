@@ -92,4 +92,41 @@ The graph generated is like follows:
 After testing three different conditional tree paradigms, only one of them seems to provide an useful resource to this project, even if the processing power required is higher than other models, and the current parameters must be still optimized to attain an accuracy similar to the preceden gradient boosting models. The research will continue with other type of algorithms.
 
 ## Support Vector Machines
+By using the _kernel trick_, support vector machines offer an unique approach tweaking the data moving it to different dimensions and allowing to ignore the actual dimensionality of the data. The classification hyperplanes cut through the existing dimensions in ways that won't be possible otherwise. Classes that are mixed are taken to dimensions where they are not combined anymore.
 
+For this exercise the C-classification SVM type is used applying a polynomial kernel and the results are show below:
+
+```{r}
+require(e1071)
+fit.svm <- svm(as.factor(is_job_offer) ~.
+               , data = job_train.tfidf.dtm.nonsparse.dt.f, 
+               kernel = "polynomial",type="C-classification"
+               ,degree=4)
+
+pred <- predict(fit.svm,job_test.tfidf.dtm.nonsparse.dt)
+tab <- table(pred,jobs_raw_test$is_job_offer)
+tab
+#red   0   1
+#0 600  77
+#1  13  60
+#1- tab[2]/tab[4]
+#0.7833333 <-- accuracy for positive predictions
+
+summary(fit.svm)
+#Parameters:
+#  SVM-Type:  C-classification 
+#SVM-Kernel:  polynomial 
+#cost:  1 
+#degree:  4 
+#gamma:  0.05263158 
+#coef.0:  0 
+
+#Number of Support Vectors:  859
+#( 423 436 )
+#Number of Classes:  2 
+
+#Levels: 
+#  0 1
+```
+
+This model predicts almost 78% of the variability, being also a good candidate.
