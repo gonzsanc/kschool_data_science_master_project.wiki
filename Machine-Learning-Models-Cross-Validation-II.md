@@ -87,6 +87,6 @@ plot(fit.evtree)
 
 The graph generated is like follows:
 
-[https://raw.githubusercontent.com/gonzsanc/kschool_data_science_master_project/master/04_Twitter_Data_Science/img/evtree_graph.png](Evolutionary tree graph)
+![Evolutionary tree graph](https://raw.githubusercontent.com/gonzsanc/kschool_data_science_master_project/master/04_Twitter_Data_Science/img/evtree_graph.png)
 
 After testing three different conditional tree paradigms, only one of them seems to provide an useful resource to this project, even if the processing power required is higher than other models, and the current parameters must be still optimized to attain an accuracy similar to the preceden gradient boosting models. The research will continue with other type of algorithms.
