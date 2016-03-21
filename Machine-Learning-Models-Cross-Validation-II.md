@@ -50,3 +50,4 @@ table(job_test.tfidf.dtm.nonsparse.dt.f$is_job_offer,pred , dnn =c("Observed Cla
 #             0 597  16
 #             1  76  61
 ```
+This chapter is in progress...
