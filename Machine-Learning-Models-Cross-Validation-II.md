@@ -311,3 +311,31 @@ tab
 ```
 The confusion matrix shows also quite good results, and definitively the neural networks should be added to the toolbox.
 
+## Random Forests
+
+To finish up, random forests are exposed. After working with the library, it seems the equivalent Python's RF library has more predictive power and tuning paramenters. It would be advisable to perform the same test using the mentioned Python library too. However the TP accuracy is over 75% and the overal classification error rate bellow 20%.
+
+```{r}
+library(randomForest)
+
+> fit.rf <- randomForest(
+  as.factor(is_job_offer) ~ ., data = job_train.tfidf.dtm.nonsparse.dt.f
+  , importance =T, ntree=500, proximity=T,oob.prox=T
+  )
+
+> fit.rf
+Call:
+ randomForest(formula = as.factor(is_job_offer) ~ ., data = job_train.tfidf.dtm.nonsparse.dt.f,      importance = T, ntree = 500, proximity = T, oob.prox = T) 
+               Type of random forest: classification
+                     Number of trees: 500
+No. of variables tried at each split: 4
+
+        OOB estimate of  error rate: 17.99%
+Confusion matrix:
+    0   1 class.error
+0 421  65   0.1337449
+1  75 217   0.2568493
+```
+The importance of each variable can be checked using Random Forests easily:
+
+![Variable Importance Random Forests](https://raw.githubusercontent.com/gonzsanc/kschool_data_science_master_project/master/04_Twitter_Data_Science/img/rf_variable_importance.png)
