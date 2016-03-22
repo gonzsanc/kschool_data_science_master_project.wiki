@@ -163,3 +163,126 @@ tab
 #Error in chol.default(crossprod(Kr)/var + diag(1/thetatmp)) : 
 #the leading minor of order 4 is not positive definite
 ```
+
+## Neural Networks
+
+Unlike SVMs, neural networks are more intuitive. The tests performed with them had superior results compared to SVMs, at least, assumming that the model was not overfitting that, on the other hand, at least independent test data was used to verify the model trained previously. The models are very good at predicting negatives which number in the samples are notabily superior. Their capacity for predicting TPs is also outstanding and a new comparison with rebalanced data, or at least with more positive samples would be a good thing, because it seems the proportions between correctly predicted positives and negatives are blanced, meaning that a much higher proportion of positives, which are a minority within the data, are marked as negatives. Nonetheless, the available resources have been used to understand the models and how to tune them in first place.
+
+The [Stuttgart Neural Network Simulator](http://dicits.ugr.es/software/RSNNS/) package comes with a variety of neural networks model. The first one chosen is the recurrent Elman neural network which special ability is having a sense of memory and time. It incorporates context neurons that retain the state of the previous steps, allowing neurons not to be only activated forward stepwise but in any direction, even in loops, acting more globally than other machine learning models.
+
+```{r}
+#https://cran.r-project.org/web/packages/RSNNS/RSNNS.pdf
+#install.packages("RSNNS")
+require(RSNNS)
+
+#Rule-of-dumb -> 1 layer and neurons = (nbr of dependent + nbr of independent variables)/2.
+number_of_layers <- 1
+neurons_per_layer <- ceiling(ncol(job_train.tfidf.dtm.nonsparse.dt.f)/1) # 1:1 ratio performed better than 1/2
+
+#In most cases its accuracy ranges between 80 and 90% on out-of-the sample test data positive prediction!!.
+fit.elman <- elman(job_train.tfidf.dtm.nonsparse.dt,job_train.tfidf.dtm.nonsparse.dt.f$is_job_offer
+               ,size =c(number_of_layers ,neurons_per_layer) ,
+               learnFuncParams =c (0.001) ,
+               maxit =1000)
+pred <- predict(fit.elman,job_test.tfidf.dtm.nonsparse.dt)
+tab <- table(ifelse((pred)>0.5,1,0),jobs_raw_test$is_job_offer)
+tab
+     0   1
+  0 601  65
+  1  12  72
+
+> 1-tab[2]/tab[4]
+[1] 0.8333333
+```
+
+```
+> summary(elman)
+
+SNNS network definition file V1.4-3D
+generated at Tue Mar 22 23:43:52 2016
+
+network name : RSNNS_untitled
+source files :
+no. of units : 62
+no. of connections : 502
+no. of unit types : 0
+no. of site types : 0
+
+learning function : JE_BP
+update function   : JE_Order
+
+unit default section :
+act      | bias     | st | subnet | layer | act func     | out func
+---------|----------|----|--------|-------|--------------|-------------
+ 1.00000 |  0.00000 | i  |      0 |     1 | Act_Logistic | Out_Identity 
+---------|----------|----|--------|-------|--------------|-------------
+
+
+unit definition section :
+
+no. | typeName | unitName | act      | bias     | st | position | act func     | out func | sites
+----|----------|----------|----------|----------|----|----------|--------------|----------|-------
+  1 |          | inp1     |  0.00000 |  0.98637 | i  |  1, 1, 0 | Act_Identity |          | 
+  2 |          | inp2     |  0.00000 |  0.29763 | i  |  1, 2, 0 | Act_Identity |          | 
+  3 |          | inp3     |  0.00000 | -0.37212 | i  |  1, 3, 0 | Act_Identity |          | 
+  4 |          | inp4     |  0.00000 |  0.49183 | i  |  1, 4, 0 | Act_Identity |          | 
+  5 |          | inp5     |  0.00000 |  0.65174 | i  |  1, 5, 0 | Act_Identity |          | 
+  6 |          | inp6     |  0.00000 | -0.41423 | i  |  1, 6, 0 | Act_Identity |          | 
+  7 |          | inp7     |  0.00000 | -0.99913 | i  |  1, 7, 0 | Act_Identity |          | 
+  8 |          | inp8     |  0.00000 | -0.89935 | i  |  1, 8, 0 | Act_Identity |          | 
+  9 |          | inp9     |  0.00000 |  0.12944 | i  |  1, 9, 0 | Act_Identity |          | 
+ 10 |          | inp10    |  0.00000 | -0.78321 | i  |  1,10, 0 | Act_Identity |          | 
+ 11 |          | inp11    |  0.00000 | -0.17448 | i  |  1,11, 0 | Act_Identity |          | 
+ 12 |          | inp12    |  0.00000 |  0.31233 | i  |  1,12, 0 | Act_Identity |          | 
+ 13 |          | inp13    |  0.00000 | -0.61908 | i  |  1,13, 0 | Act_Identity |          | 
+ 14 |          | inp14    |  0.00000 | -0.08338 | i  |  1,14, 0 | Act_Identity |          | 
+ 15 |          | inp15    |  0.00000 |  0.96836 | i  |  1,15, 0 | Act_Identity |          | 
+ 16 |          | inp16    |  0.00000 | -0.47535 | i  |  1,16, 0 | Act_Identity |          | 
+ 17 |          | inp17    |  0.00000 |  0.18482 | i  |  1,17, 0 | Act_Identity |          | 
+ 18 |          | inp18    |  0.00000 | -0.51514 | i  |  1,18, 0 | Act_Identity |          | 
+ 19 |          | inp19    |  0.00000 |  0.95434 | i  |  1,19, 0 | Act_Identity |          | 
+ 20 |          | hid11    |  0.94913 |  0.81021 | h  |  7, 1, 0 |||
+ 21 |          | hid21    |  0.22716 | -0.43489 | h  | 13, 1, 0 |||
+ 22 |          | hid22    |  0.62244 |  0.37245 | h  | 13, 2, 0 |||
+ 23 |          | hid23    |  0.43049 | -0.96311 | h  | 13, 3, 0 |||
+ 24 |          | hid24    |  0.52775 | -0.71025 | h  | 13, 4, 0 |||
+ 25 |          | hid25    |  0.57428 |  0.50788 | h  | 13, 5, 0 |||
+ 26 |          | hid26    |  0.20265 | -0.79577 | h  | 13, 6, 0 |||
+ 27 |          | hid27    |  0.03475 | -0.03129 | h  | 13, 7, 0 |||
+ 28 |          | hid28    |  0.32394 | -0.58496 | h  | 13, 8, 0 |||
+ 29 |          | hid29    |  0.44171 | -0.10715 | h  | 13, 9, 0 |||
+ 30 |          | hid210   |  0.15107 | -0.85671 | h  | 13,10, 0 |||
+ 31 |          | hid211   |  0.58790 |  0.09054 | h  | 13,11, 0 |||
+ 32 |          | hid212   |  0.12997 | -0.86750 | h  | 13,12, 0 |||
+ 33 |          | hid213   |  0.47628 | -0.09425 | h  | 13,13, 0 |||
+ 34 |          | hid214   |  0.87217 |  0.81601 | h  | 13,14, 0 |||
+ 35 |          | hid215   |  0.09241 |  0.91031 | h  | 13,15, 0 |||
+ 36 |          | hid216   |  0.63864 |  0.96743 | h  | 13,16, 0 |||
+ 37 |          | hid217   |  0.13827 | -0.17488 | h  | 13,17, 0 |||
+ 38 |          | hid218   |  0.81027 | -0.37541 | h  | 13,18, 0 |||
+ 39 |          | hid219   |  0.18180 |  0.01146 | h  | 13,19, 0 |||
+ 40 |          | hid220   |  0.32218 |  0.04627 | h  | 13,20, 0 |||
+ 41 |          | out1     |  0.06691 |  1.00484 | o  | 19, 1, 0 | Act_Identity |          | 
+ 42 |          | con11    |  1.29292 |  0.50000 | sh  |  4,22, 0 | Act_Identity |          | 
+ 43 |          | con21    |  0.31584 |  0.50000 | sh  | 10,22, 0 | Act_Identity |          | 
+ 44 |          | con22    |  0.87422 |  0.50000 | sh  | 10,23, 0 | Act_Identity |          | 
+ 45 |          | con23    |  0.62248 |  0.50000 | sh  | 10,24, 0 | Act_Identity |          | 
+ 46 |          | con24    |  0.76825 |  0.50000 | sh  | 10,25, 0 | Act_Identity |          | 
+ 47 |          | con25    |  0.81871 |  0.50000 | sh  | 10,26, 0 | Act_Identity |          | 
+ 48 |          | con26    |  0.28620 |  0.50000 | sh  | 10,27, 0 | Act_Identity |          | 
+ 49 |          | con27    |  0.05050 |  0.50000 | sh  | 10,28, 0 | Act_Identity |          | 
+ 50 |          | con28    |  0.47317 |  0.50000 | sh  | 10,29, 0 | Act_Identity |          | 
+ 51 |          | con29    |  0.62883 |  0.50000 | sh  | 10,30, 0 | Act_Identity |          | 
+ 52 |          | con210   |  0.21737 |  0.50000 | sh  | 10,31, 0 | Act_Identity |          | 
+ 53 |          | con211   |  0.82227 |  0.50000 | sh  | 10,32, 0 | Act_Identity |          | 
+ 54 |          | con212   |  0.18340 |  0.50000 | sh  | 10,33, 0 | Act_Identity |          | 
+ 55 |          | con213   |  0.68415 |  0.50000 | sh  | 10,34, 0 | Act_Identity |          | 
+ 56 |          | con214   |  1.24418 |  0.50000 | sh  | 10,35, 0 | Act_Identity |          | 
+ 57 |          | con215   |  0.13463 |  0.50000 | sh  | 10,36, 0 | Act_Identity |          | 
+ 58 |          | con216   |  0.92329 |  0.50000 | sh  | 10,37, 0 | Act_Identity |          | 
+ 59 |          | con217   |  0.19449 |  0.50000 | sh  | 10,38, 0 | Act_Identity |          | 
+ 60 |          | con218   |  1.16337 |  0.50000 | sh  | 10,39, 0 | Act_Identity |          | 
+ 61 |          | con219   |  0.25542 |  0.50000 | sh  | 10,40, 0 | Act_Identity |          | 
+ 62 |          | con220   |  0.45563 |  0.50000 | sh  | 10,41, 0 | Act_Identity |          | 
+----|----------|----------|----------|----------|----|----------|--------------|----------|-------
+```
