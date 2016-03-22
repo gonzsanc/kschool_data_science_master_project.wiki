@@ -336,6 +336,3 @@ Confusion matrix:
 0 421  65   0.1337449
 1  75 217   0.2568493
 ```
-The importance of each variable can be checked using Random Forests easily:
-
-![Variable Importance Random Forests](https://raw.githubusercontent.com/gonzsanc/kschool_data_science_master_project/master/04_Twitter_Data_Science/img/rf_variable_importance.png)
