@@ -130,3 +130,36 @@ summary(fit.svm)
 ```
 This model predicts TP by 78%, being also a good candidate among the current Machine Learning methods tried so far. SVM allow custom functions as described by the article on http://www.r-bloggers.com/learning-kernels-svm/ for instance. SVM models seem to be really complex to exploit and understand correctly. All the introductory tutorials and books checked have very similar examples that could not outperform the previous example. The many trials performed with other approaches threw worse results and the feeling  that, again, rebalancing the samples could improve the results or that there is missing data. Besides, tuning SVMs appears to be very complex and hard to understand correctly at this stage. Also to stress the website http://svms.org/tutorials/ that has several good papers, tutorials and book references, ranging from apprentice to advanced levels, about support vector machines and their applications. Searching Google one can also find interesting documents covering text and topic classification with SVMs.
 
+As an example, the _kernlab_ library performed worse and returned results probably because the data was not optimal:
+```{r}
+require (kernlab)
+fit.rvm <- rvm (is_job_offer ~ .,
+             data = job_train.tfidf.dtm.nonsparse.dt.f,
+             kernel =rbfdot ,
+             kpar =list( sigma =0.5) ,
+             cross =10)
+
+pred <- predict(fit.rvm,job_test.tfidf.dtm.nonsparse.dt)
+tab <- table(ifelse(pred>=0.5,1,0),jobs_raw_test$is_job_offer)
+tab
+#   0   1
+#0 613 131
+#1   0   6
+```
+
+And changing the kernel to polynomial the machine raised and exception probably due to the sample quality:
+
+```{r}
+fit.rvm.poly <- rvm (is_job_offer ~ .,
+                data = job_train.tfidf.dtm.nonsparse.dt.f,
+                kernel =polydot ,
+                kpar =list(degree=3, offset=2, scale=1.5) ,
+                cross =2)
+save (fit.rvm.poly,file="fit.rvm.poly.rda")
+pred <- predict(fit.rvm.poly,job_test.tfidf.dtm.nonsparse.dt)
+tab <- table(ifelse(pred>=0.2,1,0),jobs_raw_test$is_job_offer)
+tab
+
+#Error in chol.default(crossprod(Kr)/var + diag(1/thetatmp)) : 
+#the leading minor of order 4 is not positive definite
+```
