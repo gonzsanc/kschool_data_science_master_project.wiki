@@ -128,5 +128,5 @@ summary(fit.svm)
 #Levels: 
 #  0 1
 ```
+This model predicts TP by 78%, being also a good candidate among the current Machine Learning methods tried so far. SVM allow custom functions as described by the article on http://www.r-bloggers.com/learning-kernels-svm/ for instance. SVM models seem to be really complex to exploit and understand correctly. All the introductory tutorials and books checked have very similar examples that could not outperform the previous example. The many trials performed with other approach threw worse results and the feeling  that, again, rebalancing the samples could improve the results or that there is missing data. Besides, tuning SVMs appears to be very complex and hard to understand correctly at this stage. Just, to stress the next website http://svms.org/tutorials/ that has several good papers, tutorials and book references, from apprentice to advanced levels, about support vector machines and their applications. Searching Google one can also find interesting papers on text and topic classification with SVMs.
 
-This model predicts TP by 78%, being also a good candidate among the current Machine Learning methods tried so far.
