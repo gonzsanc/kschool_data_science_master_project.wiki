@@ -286,3 +286,28 @@ no. | typeName | unitName | act      | bias     | st | position | act func     |
  62 |          | con220   |  0.45563 |  0.50000 | sh  | 10,41, 0 | Act_Identity |          | 
 ----|----------|----------|----------|----------|----|----------|--------------|----------|-------
 ```
+
+A more generic neural network implementation is the gnrr package, the first one that was actually tried for this exercise, and with a more than decent 75-80% hit ratio achieved.
+
+```{r}
+#install.packages ("grnn")
+require(grnn)
+
+grnn_fit.basic <- learn (job_train.tfidf.dtm.nonsparse.dt.f)
+grnn_fit <- smooth (grnn_fit.basic , sigma = 1.2)
+
+#The predict function does not work for this package, the guess one is used instead...
+for (i in 1:nrow(job_test.tfidf.dtm.nonsparse.dt))
+{
+  pred [i]<-guess(grnn_fit,as.matrix(job_test.tfidf.dtm.nonsparse.dt[i,]))
+
+}
+tab <- table(ifelse((pred)>0.5,1,0),jobs_raw_test$is_job_offer)
+tab
+#0   1
+#0 599  78
+#1  14  59
+#  0.2372881
+```
+The confusion matrix shows also quite good results, and definitively the neural networks should be added to the toolbox.
+
