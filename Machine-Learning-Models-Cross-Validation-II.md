@@ -313,7 +313,7 @@ The confusion matrix shows also quite good results, and definitively the neural 
 
 ## Random Forests
 
-To finish up, random forests are exposed. After working with the library, it seems the equivalent Python's RF library has more predictive power and tuning paramenters. It would be advisable to perform the same test using the mentioned Python library too. However the TP accuracy is over 75% and the overal classification error rate bellow 20%.
+To finish up, random forests are exposed. After working with the library, it seems the equivalent Python's RF library has more predictive power and tuning paramenters. It would be advisable to perform the same test using the mentioned Python library too. However the TP accuracy is over 75% and the overal classification error rate bellow 20%. The rebalancing factor was adjusted and the data sample regenerated to obtain this model `RebalancingFactor = 0.6`.
 
 ```{r}
 library(randomForest)
