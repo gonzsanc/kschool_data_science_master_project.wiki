@@ -175,7 +175,7 @@ The [Stuttgart Neural Network Simulator](http://dicits.ugr.es/software/RSNNS/) p
 #install.packages("RSNNS")
 require(RSNNS)
 
-#Rule-of-dumb -> 1 layer and neurons = (nbr of dependent + nbr of independent variables)/2.
+#Rule-of-thumb-> 1 layer and neurons = (nbr of dependent + nbr of independent variables)/2.
 number_of_layers <- 1
 neurons_per_layer <- ceiling(ncol(job_train.tfidf.dtm.nonsparse.dt.f)/1) # 1:1 ratio performed better than 1/2
 
