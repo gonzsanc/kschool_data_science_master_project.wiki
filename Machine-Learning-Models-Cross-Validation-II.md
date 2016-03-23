@@ -339,3 +339,5 @@ Confusion matrix:
 With Random Forest is also easy to see the importance of each variable.
 
 ![Random Forest Variable Importance](https://raw.githubusercontent.com/gonzsanc/kschool_data_science_master_project/master/04_Twitter_Data_Science/img/randomforest_var_importance.jpeg)
+
+The source code generated for this page is **[here](https://github.com/gonzsanc/kschool_data_science_master_project/blob/master/04_Twitter_Data_Science/Twitter_006_005_Model_Optimization_II.R)**,
