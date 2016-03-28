@@ -20,3 +20,6 @@
   5. [Dimensionality Reduction - Part II](https://github.com/gonzsanc/kschool_data_science_master_project/wiki/Dimensionality-Reduction---Part-II)
   6. [Machine Learning Models Cross-Validation I](https://github.com/gonzsanc/kschool_data_science_master_project/wiki/Machine-Learning-Models-Cross-Validation-I)
   7. [Machine Learning Models Cross-Validation II](https://github.com/gonzsanc/kschool_data_science_master_project/wiki/Machine-Learning-Models-Cross-Validation-II)
+
+4. **Interactive Dashboards**
+    1. [Project Development with Shiny](https://github.com/gonzsanc/kschool_data_science_master_project/wiki/4.-Project-Development-with-Shiny)
