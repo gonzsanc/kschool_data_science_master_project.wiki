@@ -29,3 +29,6 @@ Let's take a look at the essentials of this project:
 
 **The visualization:**
 - Layouts, menus, graphs, tables and intuitive controls are included to make it easy to utilize and data clear to understand.
+
+**The source code:**
+All is uploaded to Github and commented. It is not optimized but conceived as a prototype.
