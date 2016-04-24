@@ -27,5 +27,5 @@ Let's take a look at the essentials of this project:
 **The answer:**
 - An online search tool able to gather tweets and analyze them to find job offers, reducing the need of filtering them. The tools provides other features such as culstering, text analysis, supervised classification,etc. And it works in real-time.
 
-** The visualization:**
+**The visualization:**
 - Layouts, menus, graphs, tables and intuitive controls are included to make it easy to utilize and data clear to understand.
