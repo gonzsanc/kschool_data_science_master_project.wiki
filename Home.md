@@ -10,4 +10,22 @@ The project is about Data Science with either small or big data. My chosen optio
 
 The Twitter API data comes in JSON format which is supported by R (and it is the basis data format of MongoDB, a non-relational database suited for big data projects). While for this project the data is transformed into raw text-delimited and to the R binary formats, the reader may consider output it straight onto a database like MongoDB. Such approach would require UTF-8 previous validation via an intermediate process which the developer should implement.
 
-Additional R libraries will be used such as *streamR, ggplot2*, caret, tm or *data.table*. The specific data analysis libraries will be introduced later within the project.
+Additional R libraries will be used such as streamR, rCharts, ggplot2, caret, tm or data.table. The specific data analysis libraries will be introduced later within the project.
+
+Let's take a look at the essentials of this project:
+
+**Scope:**
+
+- We want to deploy something that may be of economic or social interest, this project should therefore be designed as a mean to fulfill a particular social or economic objective.
+
+**The research:**
+- Several gigabytes of random tweets are extracted from Twitter and analyzed using statistical and text mining methods to understand the data and to stablish the most popular topics to the people who write. This research concludes by setting that **jobs** is among the top items among the Twitter users.
+
+**The question:**
+- How can we deliver a product to the Twitter users such that they find it useful and that could represent an investment opportunity?
+
+**The answer:**
+- An online search tool able to gather tweets and analyze them to find job offers, reducing the need of filtering them. The tools provides other features such as culstering, text analysis, supervised classification,etc. And it works in real-time.
+
+** The visualization:**
+- Layouts, menus, graphs, tables and intuitive controls are included to make it easy to utilize and data clear to understand.
