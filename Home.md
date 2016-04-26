@@ -28,7 +28,7 @@ Let's take a look at the essentials of this project:
 - An online web site or API that provides a twitter message stream, similar to a classified ads service. The user *does not* enter the search terms. The stream is produced by a fixed query optimized to get job offers.
 
 **The visualization:**
-- Layouts, menus, graphs, tables and intuitive controls are included to make it easy to utilize and data clear to understand.
+- Layouts, menus, charts, tables and intuitive controls are included to make it easy to utilize and data clear to understand.
 - The visualization includes both the "fixed" query to get the actual stream and a free-text option to explore its features with any topic.
 
 **The source code:**
