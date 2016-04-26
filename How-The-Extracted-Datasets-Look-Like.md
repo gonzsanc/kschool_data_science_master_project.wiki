@@ -6,17 +6,17 @@ The distribution of the Twitter features are far of being normally distributed, 
 
 |                    |Jobs Dataset |Original Dataset|Jobs Vs Original|
 |---------------------|:----------:|:----------:|:----------:|
-|**number_observations**| 376,242.00|    1,190,689.00|           0.32|
+|**number_observations**| 376,242.00|    1,190,689.00|           32%|
 
 |                    |Jobs Average|Original Average|Jobs Vs Original|
 |---------------------|:----------:|:----------:|:----------:|
-|**statuses_count**|       54,223.86|      44,248.72|           1.23|
-|**retweet_count**|          232.80|        696.51|           0.33|
-|**followers_count**|       5,998.41|       7,970.54|           0.75|
-|**friends_count**|         1,815.57|       1,848.78|           0.98|
-|**geo_enabled**|              0.36|          0.36|           1.00|
-|**verified**|                 0.01|          0.02|           0.62|
-|**favourites_count**|      3,951.17|       4,821.29|           0.82|
+|**statuses_count**|       54,223.86|      44,248.72|           123%|
+|**retweet_count**|          232.80|        696.51|           33%|
+|**followers_count**|       5,998.41|       7,970.54|           75%|
+|**friends_count**|         1,815.57|       1,848.78|           98%|
+|**geo_enabled**|              0.36|          0.36|           100%|
+|**verified**|                 0.01|          0.02|           62%|
+|**favourites_count**|      3,951.17|       4,821.29|           82%|
 
 Across the 300,000+ jobs data set samples the next features seem quite different:
 - _Statuses count_: Number of total tweets made by the author since the account was created.
