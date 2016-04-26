@@ -25,10 +25,11 @@ Let's take a look at the essentials of this project:
 - How can we deliver a product to the Twitter users such that they find it useful and that could represent an investment opportunity?
 
 **The answer:**
-- An online search tool able to gather tweets and analyze them to find job offers, reducing the need of filtering them. The tools provides other features such as culstering, text analysis, supervised classification,etc. And it works in real-time.
+- An online web site or API that provides a twitter message stream, similar to a classified ads service. The user *does not* enter the search terms. The stream is produced by a fixed query optimized to get job offers.
 
 **The visualization:**
 - Layouts, menus, graphs, tables and intuitive controls are included to make it easy to utilize and data clear to understand.
+- The visualization includes both the "fixed" query to get the actual stream and a free-text option to explore its features with any topic.
 
 **The source code:**
 All is uploaded to Github and commented. It is not optimized but conceived as a prototype.
