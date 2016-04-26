@@ -23,3 +23,4 @@
 
 4. **Interactive Dashboards**
     1. [Project Development with Shiny](https://github.com/gonzsanc/kschool_data_science_master_project/wiki/4.-Project-Development-with-Shiny)
+    2. [Shiny Application Description}(https://github.com/gonzsanc/kschool_data_science_master_project/wiki/4.2.-Shiny-Application-Description)
