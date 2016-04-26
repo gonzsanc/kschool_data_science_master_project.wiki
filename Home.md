@@ -25,7 +25,7 @@ Let's take a look at the essentials of this project:
 - How can we deliver a product to the Twitter users such that they find it useful and that could represent an investment opportunity?
 
 **The answer:**
-- An online web site or API that provides a twitter message stream, similar to a classified ads service. The user *does not* enter the search terms. The stream is produced by a fixed query optimized to get job offers.
+- An online web site or API that provides a twitter message stream, similar to a classified ads service. The user *does not* enter the search terms. The stream is produced by a fixed query optimized to get job offers. The results will be filtered by a data mining gradient boosting machine module.
 
 **The visualization:**
 - Layouts, menus, charts, tables and intuitive controls are included to make it easy to utilize and data clear to understand.
